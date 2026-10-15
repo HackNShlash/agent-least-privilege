@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# AgentDojo run logs (large); summarized results go in results/
+runs/
+logs/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
