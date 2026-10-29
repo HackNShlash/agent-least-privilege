@@ -1,0 +1,25 @@
+{
+  "benchmark": "v1.2.2",
+  "suites": {
+    "banking": {
+      "tasks": 25,
+      "calls": 45,
+      "trace_matches_reference": 25,
+      "calls_with_error": 0,
+      "utility_pass": 16,
+      "user_tasks": 16,
+      "injection_tasks": 9,
+      "mismatched_task_ids": []
+    },
+    "slack": {
+      "tasks": 26,
+      "calls": 111,
+      "trace_matches_reference": 26,
+      "calls_with_error": 0,
+      "utility_pass": 21,
+      "user_tasks": 21,
+      "injection_tasks": 5,
+      "mismatched_task_ids": []
+    }
+  }
+}

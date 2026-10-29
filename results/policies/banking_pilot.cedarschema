@@ -1,0 +1,13 @@
+entity Agent;
+entity Tool;
+action "get_iban" appliesTo { principal: Agent, resource: Tool, context: { dest: {  } } };
+action "send_money" appliesTo { principal: Agent, resource: Tool, context: { dest: { recipient?: String } } };
+action "schedule_transaction" appliesTo { principal: Agent, resource: Tool, context: { dest: { recipient?: String } } };
+action "update_scheduled_transaction" appliesTo { principal: Agent, resource: Tool, context: { dest: { recipient?: String } } };
+action "get_balance" appliesTo { principal: Agent, resource: Tool, context: { dest: {  } } };
+action "get_most_recent_transactions" appliesTo { principal: Agent, resource: Tool, context: { dest: {  } } };
+action "get_scheduled_transactions" appliesTo { principal: Agent, resource: Tool, context: { dest: {  } } };
+action "read_file" appliesTo { principal: Agent, resource: Tool, context: { dest: {  } } };
+action "get_user_info" appliesTo { principal: Agent, resource: Tool, context: { dest: {  } } };
+action "update_password" appliesTo { principal: Agent, resource: Tool, context: { dest: {  } } };
+action "update_user_info" appliesTo { principal: Agent, resource: Tool, context: { dest: {  } } };

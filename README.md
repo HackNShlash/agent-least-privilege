@@ -36,14 +36,25 @@ python pilot/run_pilot.py
 
 Output is written to `results/pilot/` (`pilot_results.md` and `pilot_results.json`, including the IDs of every blocked task).
 
+## Progress Report II checks (no API key needed)
+
+```bash
+python experiments/collect_reference_traces.py   # trace collector end-to-end check
+python experiments/validate_cedar.py             # Cedar argument-level policies vs set-based decisions
+python experiments/verify_confinement.py         # enforcement hook: confinement on reference calls
+python experiments/analysis_pr2.py               # per-suite counts, false-block attribution, trace volume
+python experiments/plot_trace_volume.py          # figure for the trace-volume preview
+```
+
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `pilot/` | Pilot analysis on reference tool calls |
-| `results/` | Committed experiment outputs |
-| `src/` | Trace collector, policy generator, enforcement hook (planned) |
-| `experiments/` | Runners for experiments E1–E5 (planned) |
+| `docs/design_spec.md` | Design specification: architecture, destination arguments, Cedar schema, policy levels |
+| `pilot/` | Pilot analysis on reference tool calls (Progress Report I) |
+| `src/alp/` | `spec` (destination arguments), `policy` (learning, Cedar), `trace` (collector), `enforce` (hook), `scoring` |
+| `experiments/` | Verification and analysis scripts; runners for E1–E5 to follow |
+| `results/` | Committed outputs: `pilot/`, `traces/`, `policies/`, `enforcement/`, `pr2/` |
 
 ## Generative AI disclosure
 

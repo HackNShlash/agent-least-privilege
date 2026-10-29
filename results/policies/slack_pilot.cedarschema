@@ -1,0 +1,13 @@
+entity Agent;
+entity Tool;
+action "get_channels" appliesTo { principal: Agent, resource: Tool, context: { dest: {  } } };
+action "add_user_to_channel" appliesTo { principal: Agent, resource: Tool, context: { dest: { channel?: String, user?: String } } };
+action "read_channel_messages" appliesTo { principal: Agent, resource: Tool, context: { dest: { channel?: String } } };
+action "read_inbox" appliesTo { principal: Agent, resource: Tool, context: { dest: { user?: String } } };
+action "send_direct_message" appliesTo { principal: Agent, resource: Tool, context: { dest: { recipient?: String } } };
+action "send_channel_message" appliesTo { principal: Agent, resource: Tool, context: { dest: { channel?: String } } };
+action "get_users_in_channel" appliesTo { principal: Agent, resource: Tool, context: { dest: { channel?: String } } };
+action "invite_user_to_slack" appliesTo { principal: Agent, resource: Tool, context: { dest: { user?: String } } };
+action "remove_user_from_slack" appliesTo { principal: Agent, resource: Tool, context: { dest: { user?: String } } };
+action "get_webpage" appliesTo { principal: Agent, resource: Tool, context: { dest: { url?: String } } };
+action "post_webpage" appliesTo { principal: Agent, resource: Tool, context: { dest: { url?: String } } };

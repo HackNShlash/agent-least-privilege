@@ -1,3 +1,5 @@
 # Pinned so every experiment runs on the same benchmark and policy engine.
 agentdojo==0.1.35
 cedar-python==0.1.4
+# Figures only
+matplotlib==3.11.2
