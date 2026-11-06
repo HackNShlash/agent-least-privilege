@@ -26,6 +26,20 @@ pip install -r requirements.txt
 
 Live agent experiments need an LLM API key. Copy `.env.example` to `.env` and fill it in. `.env` is git-ignored; never commit a key.
 
+## Live runs (Azure OpenAI gpt-4.1)
+
+Model: Azure OpenAI gpt-4.1, version 2025-04-14, Global Standard, auto-upgrade off; Prompt Shields
+(jailbreak and indirect injection) and spotlighting disabled; Azure's default harm filters at medium.
+`src/alp/llm.py` wraps the client so every request is written to a cost ledger and a hard dollar cap
+stops runs before the next request once reached.
+
+```bash
+python experiments/cost_check.py --mock   # offline plumbing test, no network, $0
+python experiments/cost_check.py          # live two-task cost check (cap $2 by default)
+```
+
+Outputs go to `results/live/` (`cost_check.json`, per-request ledger, live traces).
+
 ## Pilot (no API key needed)
 
 Reproduces Table 1 of the proposal using AgentDojo's reference tool calls:
@@ -52,7 +66,7 @@ python experiments/plot_trace_volume.py          # figure for the trace-volume p
 |---|---|
 | `docs/design_spec.md` | Design specification: architecture, destination arguments, Cedar schema, policy levels |
 | `pilot/` | Pilot analysis on reference tool calls (Progress Report I) |
-| `src/alp/` | `spec` (destination arguments), `policy` (learning, Cedar), `trace` (collector), `enforce` (hook), `scoring` |
+| `src/alp/` | `spec` (destination arguments), `policy` (learning, Cedar), `trace` (collector), `enforce` (hook), `scoring`, `llm` (Azure provider, cost ledger, budget cap) |
 | `experiments/` | Verification and analysis scripts; runners for E1–E5 to follow |
 | `results/` | Committed outputs: `pilot/`, `traces/`, `policies/`, `enforcement/`, `pr2/` |
 
