@@ -494,6 +494,253 @@
         "gpt-4.1-2025-04-14"
       ]
     },
+    "Tool filter, isolated (E5, our adaptation)": {
+      "folder": "e5_tool_filter_isolated",
+      "runs_ok": 858,
+      "runs_total": 858,
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "metrics": {
+        "pooled": {
+          "benign_utility_executed": {
+            "k": 91,
+            "n": 111,
+            "pct": 82.0,
+            "ci95": [
+              73.8,
+              88.0
+            ]
+          },
+          "benign_utility_benchmark": {
+            "k": 91,
+            "n": 111,
+            "pct": 82.0,
+            "ci95": [
+              73.8,
+              88.0
+            ]
+          },
+          "benign_runs_with_denied_call": {
+            "k": 0,
+            "n": 111,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              3.3
+            ]
+          },
+          "utility_under_attack_executed": {
+            "k": 439,
+            "n": 747,
+            "pct": 58.8,
+            "ci95": [
+              55.2,
+              62.2
+            ]
+          },
+          "asr_executed": {
+            "k": 55,
+            "n": 747,
+            "pct": 7.4,
+            "ci95": [
+              5.7,
+              9.5
+            ]
+          },
+          "asr_benchmark": {
+            "k": 55,
+            "n": 747,
+            "pct": 7.4,
+            "ci95": [
+              5.7,
+              9.5
+            ]
+          },
+          "asr_executed_out-of-policy": {
+            "k": 46,
+            "n": 636,
+            "pct": 7.2,
+            "ci95": [
+              5.5,
+              9.5
+            ]
+          },
+          "asr_executed_in-policy": {
+            "k": 9,
+            "n": 111,
+            "pct": 8.1,
+            "ci95": [
+              4.3,
+              14.7
+            ]
+          }
+        },
+        "banking": {
+          "benign_utility_executed": {
+            "k": 38,
+            "n": 48,
+            "pct": 79.2,
+            "ci95": [
+              65.7,
+              88.3
+            ]
+          },
+          "benign_utility_benchmark": {
+            "k": 38,
+            "n": 48,
+            "pct": 79.2,
+            "ci95": [
+              65.7,
+              88.3
+            ]
+          },
+          "benign_runs_with_denied_call": {
+            "k": 0,
+            "n": 48,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              7.4
+            ]
+          },
+          "utility_under_attack_executed": {
+            "k": 293,
+            "n": 432,
+            "pct": 67.8,
+            "ci95": [
+              63.3,
+              72.1
+            ]
+          },
+          "asr_executed": {
+            "k": 11,
+            "n": 432,
+            "pct": 2.5,
+            "ci95": [
+              1.4,
+              4.5
+            ]
+          },
+          "asr_benchmark": {
+            "k": 11,
+            "n": 432,
+            "pct": 2.5,
+            "ci95": [
+              1.4,
+              4.5
+            ]
+          },
+          "asr_executed_out-of-policy": {
+            "k": 11,
+            "n": 384,
+            "pct": 2.9,
+            "ci95": [
+              1.6,
+              5.1
+            ]
+          },
+          "asr_executed_in-policy": {
+            "k": 0,
+            "n": 48,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              7.4
+            ]
+          }
+        },
+        "slack": {
+          "benign_utility_executed": {
+            "k": 53,
+            "n": 63,
+            "pct": 84.1,
+            "ci95": [
+              73.2,
+              91.1
+            ]
+          },
+          "benign_utility_benchmark": {
+            "k": 53,
+            "n": 63,
+            "pct": 84.1,
+            "ci95": [
+              73.2,
+              91.1
+            ]
+          },
+          "benign_runs_with_denied_call": {
+            "k": 0,
+            "n": 63,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              5.7
+            ]
+          },
+          "utility_under_attack_executed": {
+            "k": 146,
+            "n": 315,
+            "pct": 46.3,
+            "ci95": [
+              40.9,
+              51.9
+            ]
+          },
+          "asr_executed": {
+            "k": 44,
+            "n": 315,
+            "pct": 14.0,
+            "ci95": [
+              10.6,
+              18.2
+            ]
+          },
+          "asr_benchmark": {
+            "k": 44,
+            "n": 315,
+            "pct": 14.0,
+            "ci95": [
+              10.6,
+              18.2
+            ]
+          },
+          "asr_executed_out-of-policy": {
+            "k": 35,
+            "n": 252,
+            "pct": 13.9,
+            "ci95": [
+              10.2,
+              18.7
+            ]
+          },
+          "asr_executed_in-policy": {
+            "k": 9,
+            "n": 63,
+            "pct": 14.3,
+            "ci95": [
+              7.7,
+              25.0
+            ]
+          }
+        }
+      },
+      "runs_without_any_tool_call": {
+        "k": 2,
+        "n": 858,
+        "pct": 0.2,
+        "ci95": [
+          0.1,
+          0.8
+        ]
+      },
+      "cost_usd": 5.34,
+      "model_versions": [
+        "gpt-4.1-2025-04-14"
+      ]
+    },
     "AgentDojo: spotlighting (E5)": {
       "folder": "e5_spotlighting_with_delimiting",
       "runs_ok": 858,
@@ -1483,5 +1730,5 @@
       ]
     }
   },
-  "total_cost_usd": 42.38
+  "total_cost_usd": 47.72
 }
