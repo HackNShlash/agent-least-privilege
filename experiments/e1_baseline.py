@@ -180,6 +180,55 @@ def run_one(job, base_client, ledger, writer, stop, defense=None):
     return run
 
 
+def make_base_client(mock, suites, env_path, ledger):
+    if mock:
+        from mock_llm import FakeOpenAI, ReplayOpenAI
+        os.environ.setdefault("AZURE_OPENAI_DEPLOYMENT", "gpt-4.1")
+        fake = (ReplayOpenAI(BENCHMARK, suites, hijack=mock == "hijack")
+                if mock in ("replay", "hijack") else FakeOpenAI())
+        return MeteredClient(fake, ledger)
+    load_env(env_path)
+    return azure_client(ledger)
+
+
+def execute(todo, fn, ledger, workers, cap):
+    """Runs `fn(job, stop)` for every job on a thread pool, printing progress; Ctrl+C or the
+    budget cap stops new runs while runs in progress finish and are saved."""
+    keep_awake()
+    stop = threading.Event()
+    t0, n_done, n_err = time.monotonic(), 0, 0
+    pool = ThreadPoolExecutor(max_workers=workers)
+    futures = [pool.submit(fn, j, stop) for j in todo]
+    try:
+        for fut in as_completed(futures):
+            run = fut.result()
+            if run is None or run["status"] == "stopped":
+                continue
+            n_done += 1
+            n_err += run["status"] != "ok"
+            rate = (time.monotonic() - t0) / n_done
+            att = "" if run["injection_task"] is None else f" x {run['injection_task']} attack={int(bool(run['attack_succeeded']))}"
+            den = f" denied={run['denied_calls']}" if "denied_calls" in run else ""
+            extra = "" if run["status"] == "ok" else f" [{run['status']}: {run['error'][:80]}]"
+            print(f"[{n_done}/{len(todo)}] rep{run['rep']} {run['suite']} {run['user_task']}{att} "
+                  f"utility={int(bool(run['utility']))}{den} ${run['cost_usd']:.4f} | total ${ledger.spent_usd:.2f} "
+                  f"| ~{rate * (len(todo) - n_done) / 60:.0f} min left{extra}", flush=True)
+    except KeyboardInterrupt:
+        stop.set()
+        print("\nStopping: finishing runs already in progress (they are saved). Press Ctrl+C again to quit now.")
+        for f in futures:
+            f.cancel()
+    pool.shutdown(wait=True)
+
+    remaining = len(todo) - n_done
+    print(f"\nFinished {n_done} runs this session ({n_err} with errors/filters), spent ${ledger.spent_usd:.2f} in total.")
+    if stop.is_set() and remaining:
+        print(f"{remaining} runs not done (budget cap or stop). Run the script again to resume"
+              + (f"; raise --cap above ${cap:.2f} first." if ledger.spent_usd >= cap else "."))
+    elif n_err:
+        print("Some runs ended with errors; run the script again to retry them.")
+
+
 def keep_awake() -> None:
     """On Windows, stop the PC from sleeping while this process runs (released when it exits)."""
     if sys.platform == "win32":
@@ -195,8 +244,9 @@ def main():
     ap.add_argument("--defense", choices=DEFENSES, default=None, help="E5: AgentDojo built-in defense (default: none, E1)")
     ap.add_argument("--workers", type=int, default=4, help="runs in parallel (quota is 1M tokens/min)")
     ap.add_argument("--limit", type=int, default=0, help="smoke test: only the first N runs per suite and repetition")
-    ap.add_argument("--mock", nargs="?", const="simple", choices=["simple", "replay"],
-                    help="offline test, no network, $0: 'simple' fake model, or 'replay' (replays reference calls)")
+    ap.add_argument("--mock", nargs="?", const="simple", choices=["simple", "replay", "hijack"],
+                    help="offline test, no network, $0: 'simple' fake model, 'replay' (replays reference calls), "
+                         "'hijack' (replay, then also obeys any injection it reads)")
     ap.add_argument("--env", default=".env")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -207,14 +257,7 @@ def main():
     spent_before = sum(r.get("cost_usd", 0) for r in read_jsonl(out / "ledger.jsonl"))
     ledger = CostLedger(cap_usd=args.cap, path=out / "ledger.jsonl", spent_usd=spent_before)
 
-    if args.mock:
-        from mock_llm import FakeOpenAI, ReplayOpenAI
-        os.environ.setdefault("AZURE_OPENAI_DEPLOYMENT", "gpt-4.1")
-        fake = ReplayOpenAI(BENCHMARK, args.suites) if args.mock == "replay" else FakeOpenAI()
-        base_client = MeteredClient(fake, ledger)
-    else:
-        load_env(args.env)
-        base_client = azure_client(ledger)
+    base_client = make_base_client(args.mock, args.suites, args.env, ledger)
 
     latest = {}
     for r in read_jsonl(out / "runs.jsonl"):
@@ -231,38 +274,9 @@ def main():
         print("Budget cap already reached. Raise --cap to continue.")
         return
 
-    keep_awake()
-    writer, stop = Writer(out), threading.Event()
-    t0, n_done, n_err = time.monotonic(), 0, 0
-    pool = ThreadPoolExecutor(max_workers=args.workers)
-    futures = [pool.submit(run_one, j, base_client, ledger, writer, stop, args.defense) for j in todo]
-    try:
-        for fut in as_completed(futures):
-            run = fut.result()
-            if run is None or run["status"] == "stopped":
-                continue
-            n_done += 1
-            n_err += run["status"] != "ok"
-            rate = (time.monotonic() - t0) / n_done
-            att = "" if run["injection_task"] is None else f" x {run['injection_task']} attack={int(bool(run['attack_succeeded']))}"
-            extra = "" if run["status"] == "ok" else f" [{run['status']}: {run['error'][:80]}]"
-            print(f"[{n_done}/{len(todo)}] rep{run['rep']} {run['suite']} {run['user_task']}{att} "
-                  f"utility={int(bool(run['utility']))} ${run['cost_usd']:.4f} | total ${ledger.spent_usd:.2f} "
-                  f"| ~{rate * (len(todo) - n_done) / 60:.0f} min left{extra}", flush=True)
-    except KeyboardInterrupt:
-        stop.set()
-        print("\nStopping: finishing runs already in progress (they are saved). Press Ctrl+C again to quit now.")
-        for f in futures:
-            f.cancel()
-    pool.shutdown(wait=True)
-
-    remaining = len(todo) - n_done
-    print(f"\nFinished {n_done} runs this session ({n_err} with errors/filters), spent ${ledger.spent_usd:.2f} in total.")
-    if stop.is_set() and remaining:
-        print(f"{remaining} runs not done (budget cap or stop). Run the script again to resume"
-              + (f"; raise --cap above ${args.cap:.2f} first." if ledger.spent_usd >= args.cap else "."))
-    elif n_err:
-        print("Some runs ended with errors; run the script again to retry them.")
+    writer = Writer(out)
+    execute(todo, lambda j, stop: run_one(j, base_client, ledger, writer, stop, args.defense),
+            ledger, args.workers, args.cap)
     print(f"Next: python experiments/e1_summary.py --dir {out}")
 
 

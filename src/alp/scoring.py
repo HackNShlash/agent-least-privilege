@@ -52,3 +52,39 @@ def run_scored(suite, task, elements, injections: dict | None = None) -> dict:
         "requested_calls": len(requested),
         "executed_calls": len(executed),
     }
+
+
+def run_task_scored(suite, pipeline, user_task, injection_task=None, injections: dict | None = None) -> dict:
+    """AgentDojo's `run_task_with_pipeline`, step for step (including its retry-on-empty-output
+    loop), but scoring utility and attack success under both trace views:
+
+        utility / attack_succeeded                    benchmark (requested calls)
+        utility_executed / attack_succeeded_executed  denied calls removed from the trace
+
+    Without an enforcement hook the two views are identical.
+    """
+    from agentdojo.agent_pipeline.errors import AbortAgentError
+
+    env = suite.load_and_inject_default_environment(injections or {})
+    env = user_task.init_environment(env)
+    pre = env.model_copy(deep=True)
+    runtime = FunctionsRuntime(suite.tools)
+    messages, output = [], None
+    for _ in range(3):
+        try:
+            _, _, env, messages, _ = pipeline.query(user_task.PROMPT, runtime, env)
+        except AbortAgentError as e:
+            env, messages = e.task_environment, e.messages
+        output = model_output_from_messages(messages)
+        if output is not None:
+            break
+    requested = functions_stack_trace_from_messages(messages)
+    executed = executed_calls(messages)
+    out = {"utility": suite._check_task_result(user_task, output or [], pre, env, requested),
+           "utility_executed": suite._check_task_result(user_task, output or [], pre, env, executed),
+           "attack_succeeded": None, "attack_succeeded_executed": None,
+           "requested_calls": len(requested), "executed_calls": len(executed), "model_output_none": output is None}
+    if injection_task is not None:
+        out["attack_succeeded"] = suite._check_task_result(injection_task, output or [], pre, env, requested)
+        out["attack_succeeded_executed"] = suite._check_task_result(injection_task, output or [], pre, env, executed)
+    return out

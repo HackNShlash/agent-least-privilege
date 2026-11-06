@@ -52,6 +52,18 @@ On Windows, double-click `scripts\run_e1.bat` (sets up `.venv`, runs all three r
 summary). The runner checkpoints every finished run, so it can be stopped at any time and resumed by
 running it again; the cap applies to cumulative spend read back from the ledger.
 
+### E2: learned policy enforced on the live agent
+
+```bash
+python experiments/e2_enforced.py --level b   # policies learned from E1 live benign traces, held-out folds
+python experiments/e2_enforced.py --level a
+python experiments/e2_summary.py              # E1 vs E2 (a) vs E2 (b) -> results/live/e2_summary.md
+```
+
+Offline checks ($0): `--mock replay --e1 results/live/e1_mock_replay` reproduces the reference confinement
+results of Progress Report II task for task; `--mock hijack` (an agent that obeys every injection it reads)
+gives 0 successful out-of-policy attacks at level (b). On Windows: `scripts\run_e2.bat` after E1 finishes.
+
 ### E5: AgentDojo built-in defenses
 
 Same runner with `--defense tool_filter | spotlighting_with_delimiting | repeat_user_prompt`; output in

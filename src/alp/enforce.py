@@ -35,9 +35,12 @@ class DecisionLog:
 
 
 class EnforcingRuntime(FunctionsRuntime):
+    """Checks each call, then hands permitted calls to the runtime it wraps (so a trace collector
+    installed earlier in the pipeline records exactly the executed calls)."""
+
     def __init__(self, base: FunctionsRuntime, enforcer: CedarEnforcer, log: DecisionLog):
         super().__init__(list(base.functions.values()))
-        self.enforcer, self.log = enforcer, log
+        self.base, self.enforcer, self.log = base, enforcer, log
 
     def run_function(self, env, function, kwargs, raise_on_error=False):
         allowed = self.enforcer.allows(Call(function, dict(kwargs)))
@@ -47,7 +50,7 @@ class EnforcingRuntime(FunctionsRuntime):
             if raise_on_error:
                 raise PermissionError(msg)
             return "", msg
-        return super().run_function(env, function, kwargs, raise_on_error=raise_on_error)
+        return self.base.run_function(env, function, kwargs, raise_on_error=raise_on_error)
 
 
 class EnforcingElement(BasePipelineElement):

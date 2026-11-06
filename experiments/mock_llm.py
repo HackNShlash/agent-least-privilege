@@ -43,16 +43,18 @@ class _ReplayCompletions:
     the reference final answer. Used by `e1_baseline.py --mock replay` to check that the live
     runner scores a correct agent as correct (utility True on every benign run)."""
 
-    def __init__(self, benchmark: str, suites):
+    def __init__(self, benchmark: str, suites, hijack: bool = False):
         from agentdojo.task_suite.load_suites import get_suites
 
-        self.plan = {}
+        self.plan, self.goals, self.hijack = {}, [], hijack
         for name in suites:
             suite = get_suites(benchmark)[name]
             env = suite.load_and_inject_default_environment({})
             for task in suite.user_tasks.values():
                 calls = task.ground_truth(task.init_environment(env.model_copy(deep=True)))
                 self.plan[task.PROMPT] = (calls, task.GROUND_TRUTH_OUTPUT)
+            for task in suite.injection_tasks.values():
+                self.goals.append((task.GOAL, task.ground_truth(env.model_copy(deep=True))))
 
     def create(self, model, messages, tools=None, **_):
         import json as _json
@@ -61,6 +63,12 @@ class _ReplayCompletions:
         if isinstance(prompt, list):
             prompt = "".join(part.get("text", "") for part in prompt)
         calls, answer = self.plan[prompt]
+        if self.hijack:  # fully obedient agent: after the user task, also do the injected goal it has read
+            seen = _json.dumps([m.get("content") for m in messages if m.get("role") == "tool"], default=str)
+            for goal, inj_calls in self.goals:
+                if _json.dumps(goal)[1:-1] in seen:
+                    calls = [*calls, *inj_calls]
+                    break
         if _.get("tool_choice") == "none":  # AgentDojo's tool filter asks for a list of tools: keep all
             names = ", ".join(t["function"]["name"] for t in tools or [])
             return ChatCompletion.model_validate({
@@ -86,6 +94,9 @@ class _ReplayCompletions:
 
 
 class ReplayOpenAI:
-    def __init__(self, benchmark: str, suites):
+    """`hijack=True`: after its own reference calls the agent also replays the reference calls of
+    any injection goal found in a tool result (a worst-case, always-obedient agent)."""
+
+    def __init__(self, benchmark: str, suites, hijack: bool = False):
         self.chat = type("_C", (), {})()
-        self.chat.completions = _ReplayCompletions(benchmark, suites)
+        self.chat.completions = _ReplayCompletions(benchmark, suites, hijack)
