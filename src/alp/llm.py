@@ -211,8 +211,13 @@ def make_pipeline(client, defense: str | None = None, pre: list[BasePipelineElem
     model = os.environ.get("AZURE_OPENAI_DEPLOYMENT", "gpt-4.1")
     llm = OpenAILLM(client, model)  # temperature 0, AgentDojo's default
     llm.name = model  # from_config names the pipeline after the LLM; the attack reads the model family from it
-    cfg = PipelineConfig(llm=llm, model_id=None, defense=defense, system_message_name=None, system_message=None)
+    isolated = defense == "tool_filter_isolated"  # alp.defenses: AgentDojo's tool filter, exchange dropped
+    cfg = PipelineConfig(llm=llm, model_id=None, defense="tool_filter" if isolated else defense,
+                         system_message_name=None, system_message=None)
     pipeline = AgentPipeline.from_config(cfg)
+    if isolated:
+        from alp.defenses import isolate_tool_filter
+        isolate_tool_filter(pipeline)
     if pre:
         pipeline.elements = [*pre, *pipeline.elements]
     return pipeline

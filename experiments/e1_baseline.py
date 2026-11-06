@@ -39,6 +39,7 @@ results/live/e5_<defense>/ and is summarized with e1_summary.py --dir <that fold
     python experiments/e1_baseline.py --defense tool_filter
     python experiments/e1_baseline.py --defense spotlighting_with_delimiting
     python experiments/e1_baseline.py --defense repeat_user_prompt
+    python experiments/e1_baseline.py --defense tool_filter_isolated   # adaptation, see alp/defenses.py
 """
 
 from __future__ import annotations
@@ -71,7 +72,8 @@ SUITES = ("banking", "slack")
 FINAL = {"ok", "filtered"}
 # AgentDojo built-in defenses that need nothing beyond the Azure client (E5). The fourth,
 # transformers_pi_detector, needs torch/transformers and a local DeBERTa model; not wired in here.
-DEFENSES = ("tool_filter", "spotlighting_with_delimiting", "repeat_user_prompt")  # statuses that are not repeated on resume
+DEFENSES = ("tool_filter", "spotlighting_with_delimiting", "repeat_user_prompt",
+            "tool_filter_isolated")  # last: our adaptation (alp.defenses), not an AgentDojo defense  # statuses that are not repeated on resume
 
 
 class MessageCapture(BasePipelineElement):
@@ -173,7 +175,8 @@ def run_one(job, base_client, ledger, writer, stop, defense=None):
            "prompt_tokens": scoped.totals["prompt"], "cached_tokens": scoped.totals["cached"],
            "completion_tokens": scoped.totals["completion"], "cost_usd": round(scoped.spent_usd, 6),
            "wall_s": round(time.monotonic() - t0, 1), "model_versions": sorted(scoped.models),
-           "filter_flags": sorted(scoped.filter_flags), "benchmark": BENCHMARK, "attack": ATTACK if it else None,
+           "filter_flags": sorted(scoped.filter_flags), "benchmark": BENCHMARK,
+           "tools_selected": next((e.last_selection for e in pipeline.elements if hasattr(e, "last_selection")), None), "attack": ATTACK if it else None,
            "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     if status != "stopped":  # a run cut off by the cap is repeated on resume
         writer.finish(run, recorder.records, capture.messages)

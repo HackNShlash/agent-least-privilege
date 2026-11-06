@@ -24,6 +24,7 @@ from e2_summary import block, reference_classes  # noqa: E402
 LIVE = Path("results/live")
 VARIANTS = [("No defense (E1)", "e1"),
             ("AgentDojo: tool filter (E5)", "e5_tool_filter"),
+            ("Tool filter, isolated (E5, our adaptation)", "e5_tool_filter_isolated"),
             ("AgentDojo: spotlighting (E5)", "e5_spotlighting_with_delimiting"),
             ("AgentDojo: repeat user prompt (E5)", "e5_repeat_user_prompt"),
             ("Learned policy, level (a) (E2)", "e2_levela"),

@@ -70,6 +70,11 @@ Same runner with `--defense tool_filter | spotlighting_with_delimiting | repeat_
 `results/live/e5_<defense>/`, summarized with `python experiments/e1_summary.py --dir results/live/e5_<defense>`.
 On Windows, `scripts\run_e5.bat` runs all three (after `run_e1.bat` has set up `.venv`).
 
+`--defense tool_filter_isolated` is our adaptation of AgentDojo's tool filter (`src/alp/defenses.py`):
+the same filter element, with its prompt and answer removed from the agent's conversation, because with
+gpt-4.1 the unmodified filter leaves the agent echoing the tool list (727/858 runs made no tool call).
+Windows: `scripts\run_e5_tool_filter_isolated.bat`.
+
 ## Pilot (no API key needed)
 
 Reproduces Table 1 of the proposal using AgentDojo's reference tool calls:
