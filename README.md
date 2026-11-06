@@ -40,6 +40,18 @@ python experiments/cost_check.py          # live two-task cost check (cap $2 by 
 
 Outputs go to `results/live/` (`cost_check.json`, per-request ledger, live traces).
 
+### E1: undefended baseline
+
+```bash
+python experiments/e1_baseline.py --mock replay --reps 1   # offline: replays reference calls ($0)
+python experiments/e1_baseline.py                          # live: reps 1-3, cap $10 on total E1 spend
+python experiments/e1_summary.py                           # tables -> results/live/e1/summary.md
+```
+
+On Windows, double-click `scripts\run_e1.bat` (sets up `.venv`, runs all three repetitions, writes the
+summary). The runner checkpoints every finished run, so it can be stopped at any time and resumed by
+running it again; the cap applies to cumulative spend read back from the ledger.
+
 ## Pilot (no API key needed)
 
 Reproduces Table 1 of the proposal using AgentDojo's reference tool calls:
@@ -67,7 +79,7 @@ python experiments/plot_trace_volume.py          # figure for the trace-volume p
 | `docs/design_spec.md` | Design specification: architecture, destination arguments, Cedar schema, policy levels |
 | `pilot/` | Pilot analysis on reference tool calls (Progress Report I) |
 | `src/alp/` | `spec` (destination arguments), `policy` (learning, Cedar), `trace` (collector), `enforce` (hook), `scoring`, `llm` (Azure provider, cost ledger, budget cap) |
-| `experiments/` | Verification and analysis scripts; runners for E1–E5 to follow |
+| `experiments/` | Verification and analysis scripts; `e1_baseline.py` / `e1_summary.py` (E1); runners for E2–E5 to follow |
 | `results/` | Committed outputs: `pilot/`, `traces/`, `policies/`, `enforcement/`, `pr2/` |
 
 ## Generative AI disclosure

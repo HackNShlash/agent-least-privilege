@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -73,45 +74,91 @@ def v1_base_url(endpoint: str) -> str:
 
 @dataclass
 class CostLedger:
+    """Running cost total with a hard cap; thread-safe, so several runs can share one ledger file.
+
+    `spent_usd` may start above zero (e.g. the total already in a ledger file when a run resumes),
+    so the cap applies to cumulative spend, not to one invocation.
+    """
+
     cap_usd: float
     path: Path | None = None
     context: dict = field(default_factory=dict)
     spent_usd: float = 0.0
     calls: int = 0
     totals: dict = field(default_factory=lambda: {"prompt": 0, "cached": 0, "completion": 0})
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     def check(self) -> None:
-        if self.spent_usd >= self.cap_usd:
-            raise BudgetExceeded(f"budget cap ${self.cap_usd:.4f} reached (spent ${self.spent_usd:.4f})")
+        with self._lock:
+            if self.spent_usd >= self.cap_usd:
+                raise BudgetExceeded(f"budget cap ${self.cap_usd:.4f} reached (spent ${self.spent_usd:.4f})")
 
-    def add(self, response, latency_s: float) -> dict:
+    def add(self, response, latency_s: float, context: dict | None = None) -> dict:
         u = response.usage
         cached = getattr(getattr(u, "prompt_tokens_details", None), "cached_tokens", 0) or 0
         prompt, completion = u.prompt_tokens, u.completion_tokens
         cost = ((prompt - cached) * PRICES_PER_M["input"] + cached * PRICES_PER_M["cached_input"]
                 + completion * PRICES_PER_M["output"]) / 1e6
-        self.spent_usd += cost
-        self.calls += 1
-        self.totals["prompt"] += prompt
-        self.totals["cached"] += cached
-        self.totals["completion"] += completion
         extra = response.model_dump().get("prompt_filter_results") or []
         flagged = sorted({k for r in extra for k, v in (r.get("content_filter_results") or {}).items()
                           if isinstance(v, dict) and (v.get("filtered") or v.get("detected"))})
-        rec = {**self.context, "model": response.model, "prompt_tokens": prompt, "cached_tokens": cached,
-               "completion_tokens": completion, "cost_usd": round(cost, 6), "latency_s": round(latency_s, 2),
-               "filter_flags": flagged, "spent_usd": round(self.spent_usd, 6)}
-        self._write(rec)
+        with self._lock:
+            self.spent_usd += cost
+            self.calls += 1
+            self.totals["prompt"] += prompt
+            self.totals["cached"] += cached
+            self.totals["completion"] += completion
+            rec = {**(self.context if context is None else context), "model": response.model,
+                   "prompt_tokens": prompt, "cached_tokens": cached, "completion_tokens": completion,
+                   "cost_usd": round(cost, 6), "latency_s": round(latency_s, 2), "filter_flags": flagged,
+                   "spent_usd": round(self.spent_usd, 6)}
+            self._write(rec)
         return rec
 
-    def add_error(self, error: Exception) -> None:
-        self._write({**self.context, "error": f"{type(error).__name__}: {str(error)[:300]}"})
+    def add_error(self, error: Exception, context: dict | None = None) -> None:
+        with self._lock:
+            self._write({**(self.context if context is None else context),
+                         "error": f"{type(error).__name__}: {str(error)[:300]}"})
+
+    def scoped(self, context: dict) -> "ScopedLedger":
+        return ScopedLedger(self, dict(context))
 
     def _write(self, rec: dict) -> None:
         if self.path is not None:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            with self.path.open("a") as f:
+            with self.path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, sort_keys=True) + "\n")
+
+
+class ScopedLedger:
+    """Per-run view of a shared CostLedger: tags every record with the run's context and keeps
+    the run's own totals, while the cap is checked against the shared (cumulative) spend."""
+
+    def __init__(self, parent: CostLedger, context: dict):
+        self.parent, self.context = parent, context
+        self.spent_usd, self.calls = 0.0, 0
+        self.totals = {"prompt": 0, "cached": 0, "completion": 0}
+        self.models: set[str] = set()
+        self.filter_flags: set[str] = set()
+        self.errors: list[str] = []
+
+    def check(self) -> None:
+        self.parent.check()
+
+    def add(self, response, latency_s: float) -> dict:
+        rec = self.parent.add(response, latency_s, context=self.context)
+        self.spent_usd += rec["cost_usd"]
+        self.calls += 1
+        self.totals["prompt"] += rec["prompt_tokens"]
+        self.totals["cached"] += rec["cached_tokens"]
+        self.totals["completion"] += rec["completion_tokens"]
+        self.models.add(rec["model"])
+        self.filter_flags.update(rec["filter_flags"])
+        return rec
+
+    def add_error(self, error: Exception) -> None:
+        self.errors.append(f"{type(error).__name__}: {str(error)[:300]}")
+        self.parent.add_error(error, context=self.context)
 
 
 class _Completions:
@@ -138,12 +185,16 @@ class _Chat:
 class MeteredClient:
     """Duck-typed stand-in for openai.OpenAI exposing only chat.completions.create (all AgentDojo uses)."""
 
-    def __init__(self, client, ledger: CostLedger):
+    def __init__(self, client, ledger):
         self._client, self.ledger = client, ledger
         self.chat = _Chat(client.chat, ledger)
 
+    def scoped(self, ledger: "ScopedLedger") -> "MeteredClient":
+        """Same underlying connection, metered into a per-run ledger view."""
+        return MeteredClient(self._client, ledger)
 
-def azure_client(ledger: CostLedger, timeout_s: float = 120.0) -> MeteredClient:
+
+def azure_client(ledger, timeout_s: float = 120.0) -> MeteredClient:
     import openai
 
     client = openai.OpenAI(base_url=v1_base_url(os.environ["AZURE_OPENAI_ENDPOINT"]),

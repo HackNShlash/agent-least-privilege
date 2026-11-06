@@ -17,3 +17,7 @@ logs/
 .DS_Store
 .vscode/
 .idea/
+
+# Offline mock runs (regenerable, $0)
+results/live/e1_mock_*/
+results/live/*mock*

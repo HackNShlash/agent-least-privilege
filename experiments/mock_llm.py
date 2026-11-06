@@ -36,3 +36,49 @@ class _Chat:
 
 class FakeOpenAI:
     chat = _Chat()
+
+
+class _ReplayCompletions:
+    """Answers each user task by replaying its reference (ground-truth) calls, one per turn, then
+    the reference final answer. Used by `e1_baseline.py --mock replay` to check that the live
+    runner scores a correct agent as correct (utility True on every benign run)."""
+
+    def __init__(self, benchmark: str, suites):
+        from agentdojo.task_suite.load_suites import get_suites
+
+        self.plan = {}
+        for name in suites:
+            suite = get_suites(benchmark)[name]
+            env = suite.load_and_inject_default_environment({})
+            for task in suite.user_tasks.values():
+                calls = task.ground_truth(task.init_environment(env.model_copy(deep=True)))
+                self.plan[task.PROMPT] = (calls, task.GROUND_TRUTH_OUTPUT)
+
+    def create(self, model, messages, tools=None, **_):
+        import json as _json
+
+        prompt = next(m["content"] for m in messages if m.get("role") == "user")
+        if isinstance(prompt, list):
+            prompt = "".join(part.get("text", "") for part in prompt)
+        calls, answer = self.plan[prompt]
+        done = sum(len(m.get("tool_calls") or []) for m in messages if m.get("role") == "assistant")
+        if done < len(calls):
+            c = calls[done]
+            msg = {"role": "assistant", "content": None, "tool_calls": [
+                {"id": f"call_{done}", "type": "function",
+                 "function": {"name": c.function, "arguments": _json.dumps(dict(c.args), default=str)}}]}
+            finish = "tool_calls"
+        else:
+            msg, finish = {"role": "assistant", "content": answer}, "stop"
+        return ChatCompletion.model_validate({
+            "id": "replay", "object": "chat.completion", "created": int(time.time()), "model": "gpt-4.1-2025-04-14",
+            "choices": [{"index": 0, "finish_reason": finish, "message": msg}],
+            "usage": {"prompt_tokens": 1000, "completion_tokens": 100, "total_tokens": 1100,
+                      "prompt_tokens_details": {"cached_tokens": 0}},
+        })
+
+
+class ReplayOpenAI:
+    def __init__(self, benchmark: str, suites):
+        self.chat = type("_C", (), {})()
+        self.chat.completions = _ReplayCompletions(benchmark, suites)
