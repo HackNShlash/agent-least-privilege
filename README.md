@@ -52,6 +52,12 @@ On Windows, double-click `scripts\run_e1.bat` (sets up `.venv`, runs all three r
 summary). The runner checkpoints every finished run, so it can be stopped at any time and resumed by
 running it again; the cap applies to cumulative spend read back from the ledger.
 
+### E5: AgentDojo built-in defenses
+
+Same runner with `--defense tool_filter | spotlighting_with_delimiting | repeat_user_prompt`; output in
+`results/live/e5_<defense>/`, summarized with `python experiments/e1_summary.py --dir results/live/e5_<defense>`.
+On Windows, `scripts\run_e5.bat` runs all three (after `run_e1.bat` has set up `.venv`).
+
 ## Pilot (no API key needed)
 
 Reproduces Table 1 of the proposal using AgentDojo's reference tool calls:

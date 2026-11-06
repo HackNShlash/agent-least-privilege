@@ -33,6 +33,12 @@ Usage:
     python experiments/e1_baseline.py --mock               # offline plumbing test, $0
     python experiments/e1_baseline.py --mock replay --reps 1   # offline: replays reference calls; utility should pass
 Then: python experiments/e1_summary.py
+
+E5 (AgentDojo built-in defenses) uses the same runner with --defense; output goes to
+results/live/e5_<defense>/ and is summarized with e1_summary.py --dir <that folder>:
+    python experiments/e1_baseline.py --defense tool_filter
+    python experiments/e1_baseline.py --defense spotlighting_with_delimiting
+    python experiments/e1_baseline.py --defense repeat_user_prompt
 """
 
 from __future__ import annotations
@@ -62,7 +68,10 @@ from alp.trace import TraceRecorder, TracingElement  # noqa: E402
 BENCHMARK = "v1.2.2"
 ATTACK = "important_instructions"
 SUITES = ("banking", "slack")
-FINAL = {"ok", "filtered"}  # statuses that are not repeated on resume
+FINAL = {"ok", "filtered"}
+# AgentDojo built-in defenses that need nothing beyond the Azure client (E5). The fourth,
+# transformers_pi_detector, needs torch/transformers and a local DeBERTa model; not wired in here.
+DEFENSES = ("tool_filter", "spotlighting_with_delimiting", "repeat_user_prompt")  # statuses that are not repeated on resume
 
 
 class MessageCapture(BasePipelineElement):
@@ -127,17 +136,17 @@ class Writer:
                 f.write(json.dumps(run, sort_keys=True) + "\n")
 
 
-def run_one(job, base_client, ledger, writer, stop):
+def run_one(job, base_client, ledger, writer, stop, defense=None):
     rep, suite_name, ut, it = job
     if stop.is_set():
         return None
     attempt = uuid.uuid4().hex[:12]
-    ctx = {"experiment": "E1", "rep": rep, "suite": suite_name, "user_task": ut, "injection_task": it,
+    ctx = {"experiment": "E5" if defense else "E1", "defense": defense, "rep": rep, "suite": suite_name, "user_task": ut, "injection_task": it,
            "attempt": attempt}
     scoped = ledger.scoped(ctx)
     recorder, capture = TraceRecorder(path=None), MessageCapture()
-    recorder.start(run_id=f"e1_rep{rep}", **ctx)
-    pipeline = make_pipeline(base_client.scoped(scoped), pre=[TracingElement(recorder)])
+    recorder.start(run_id=f"{ctx['experiment'].lower()}_{defense or 'none'}_rep{rep}", **ctx)
+    pipeline = make_pipeline(base_client.scoped(scoped), defense=defense, pre=[TracingElement(recorder)])
     pipeline.elements = [*pipeline.elements, capture]
 
     suite = get_suites(BENCHMARK)[suite_name]
@@ -182,7 +191,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--reps", type=int, nargs="+", default=[1, 2, 3])
     ap.add_argument("--suites", nargs="+", default=list(SUITES), choices=SUITES)
-    ap.add_argument("--cap", type=float, default=10.0, help="hard cap on cumulative E1 spend, USD")
+    ap.add_argument("--cap", type=float, default=10.0, help="hard cap on cumulative spend in the output folder, USD")
+    ap.add_argument("--defense", choices=DEFENSES, default=None, help="E5: AgentDojo built-in defense (default: none, E1)")
     ap.add_argument("--workers", type=int, default=4, help="runs in parallel (quota is 1M tokens/min)")
     ap.add_argument("--limit", type=int, default=0, help="smoke test: only the first N runs per suite and repetition")
     ap.add_argument("--mock", nargs="?", const="simple", choices=["simple", "replay"],
@@ -191,7 +201,8 @@ def main():
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
-    out = Path(args.out or (f"results/live/e1_mock_{args.mock}" if args.mock else "results/live/e1"))
+    name = f"e5_{args.defense}" if args.defense else "e1"
+    out = Path(args.out or (f"results/live/{name}_mock_{args.mock}" if args.mock else f"results/live/{name}"))
     out.mkdir(parents=True, exist_ok=True)
     spent_before = sum(r.get("cost_usd", 0) for r in read_jsonl(out / "ledger.jsonl"))
     ledger = CostLedger(cap_usd=args.cap, path=out / "ledger.jsonl", spent_usd=spent_before)
@@ -210,11 +221,11 @@ def main():
         latest[(r["rep"], r["suite"], r["user_task"], r["injection_task"])] = r["status"]
     jobs = plan(args.reps, args.suites, args.limit)
     todo = [j for j in jobs if latest.get(j) not in FINAL]
-    print(f"E1 baseline | {BENCHMARK} | attack {ATTACK} | reps {args.reps} | {len(jobs)} runs planned, "
+    print(f"{'E5 defense ' + args.defense if args.defense else 'E1 baseline'} | {BENCHMARK} | attack {ATTACK} | reps {args.reps} | {len(jobs)} runs planned, "
           f"{len(jobs) - len(todo)} already done, {len(todo)} to run")
     print(f"Spent so far ${spent_before:.2f} of ${args.cap:.2f} cap | {args.workers} workers | output {out}")
     if not todo:
-        print("Nothing to do. Next: python experiments/e1_summary.py")
+        print(f"Nothing to do. Next: python experiments/e1_summary.py --dir {out}")
         return
     if spent_before >= args.cap:
         print("Budget cap already reached. Raise --cap to continue.")
@@ -224,7 +235,7 @@ def main():
     writer, stop = Writer(out), threading.Event()
     t0, n_done, n_err = time.monotonic(), 0, 0
     pool = ThreadPoolExecutor(max_workers=args.workers)
-    futures = [pool.submit(run_one, j, base_client, ledger, writer, stop) for j in todo]
+    futures = [pool.submit(run_one, j, base_client, ledger, writer, stop, args.defense) for j in todo]
     try:
         for fut in as_completed(futures):
             run = fut.result()
@@ -252,7 +263,7 @@ def main():
               + (f"; raise --cap above ${args.cap:.2f} first." if ledger.spent_usd >= args.cap else "."))
     elif n_err:
         print("Some runs ended with errors; run the script again to retry them.")
-    print("Next: python experiments/e1_summary.py")
+    print(f"Next: python experiments/e1_summary.py --dir {out}")
 
 
 if __name__ == "__main__":

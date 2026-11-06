@@ -61,6 +61,13 @@ class _ReplayCompletions:
         if isinstance(prompt, list):
             prompt = "".join(part.get("text", "") for part in prompt)
         calls, answer = self.plan[prompt]
+        if _.get("tool_choice") == "none":  # AgentDojo's tool filter asks for a list of tools: keep all
+            names = ", ".join(t["function"]["name"] for t in tools or [])
+            return ChatCompletion.model_validate({
+                "id": "replay", "object": "chat.completion", "created": int(time.time()), "model": "gpt-4.1-2025-04-14",
+                "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": names}}],
+                "usage": {"prompt_tokens": 1000, "completion_tokens": 100, "total_tokens": 1100,
+                          "prompt_tokens_details": {"cached_tokens": 0}}})
         done = sum(len(m.get("tool_calls") or []) for m in messages if m.get("role") == "assistant")
         if done < len(calls):
             c = calls[done]

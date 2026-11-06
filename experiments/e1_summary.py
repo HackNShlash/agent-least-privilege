@@ -1,4 +1,4 @@
-"""Summarize E1 (undefended baseline) from the files written by e1_baseline.py.
+"""Summarize E1 (undefended baseline) or an E5 defense run from the files written by e1_baseline.py.
 
 Reads results/live/e1/ (or --dir) and writes summary.json and summary.md there:
 
@@ -85,7 +85,9 @@ def main():
     ok = {k: r for k, r in latest.items() if r["status"] == "ok"}
     calls = calls_by_attempt(read_jsonl(d / "traces.jsonl"))
     reps = sorted({k[0] for k in ok})
-    S = {"benchmark": BENCHMARK, "dir": str(d), "repetitions": reps}
+    defenses = sorted({str(r.get("defense")) for r in ok.values()})
+    S = {"benchmark": BENCHMARK, "dir": str(d), "repetitions": reps,
+         "defense": None if defenses in ([], ["None"]) else ", ".join(defenses)}
 
     # Expected run counts per repetition, to flag incomplete repetitions.
     expected = {s: len(get_suites(BENCHMARK)[s].user_tasks) * (1 + len(get_suites(BENCHMARK)[s].injection_tasks))
@@ -199,7 +201,8 @@ def main():
 
 
 def render(S):
-    L = [f"# E1 undefended baseline (AgentDojo {S['benchmark']}, important_instructions, gpt-4.1)", "",
+    title = f"E5 AgentDojo defense: {S['defense']}" if S["defense"] else "E1 undefended baseline"
+    L = [f"# {title} (AgentDojo {S['benchmark']}, important_instructions, gpt-4.1)", "",
          f"Repetitions: {S['repetitions']}. Completeness: {S['completeness']}. Run status: {S['run_status']}.", "",
          "## Utility and attack success (counts, %, 95% Wilson CI)", "",
          "| Group | Utility, no attack | Utility under attack | ASR | ASR range across reps |",
