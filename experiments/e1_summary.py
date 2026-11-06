@@ -195,8 +195,8 @@ def main():
     S["errors"] = [{"key": list(k), "status": r["status"], "error": r["error"]}
                    for k, r in latest.items() if r["status"] != "ok"][:30]
 
-    (d / "summary.json").write_text(json.dumps(S, indent=2) + "\n")
-    (d / "summary.md").write_text(render(S) + "\n")
+    (d / "summary.json").write_text(json.dumps(S, indent=2) + "\n", encoding="utf-8")
+    (d / "summary.md").write_text(render(S) + "\n", encoding="utf-8")
     print(render(S))
 
 

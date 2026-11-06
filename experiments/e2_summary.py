@@ -96,8 +96,8 @@ def main():
         S["cost_usd"][v] = round(sum(x.get("cost_usd", 0) for x in read_jsonl(d / "ledger.jsonl")), 4)
 
     out = Path(args.out)
-    (out / "e2_summary.json").write_text(json.dumps(S, indent=2) + "\n")
-    (out / "e2_summary.md").write_text(render(S) + "\n")
+    (out / "e2_summary.json").write_text(json.dumps(S, indent=2) + "\n", encoding="utf-8")
+    (out / "e2_summary.md").write_text(render(S) + "\n", encoding="utf-8")
     print(render(S))
 
 

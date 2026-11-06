@@ -178,7 +178,7 @@ def main():
     (out / "policies" / "folds.json").write_text(json.dumps(
         {"e1_dir": args.e1, "level": args.level, "scheme": SCHEME,
          "folds": {f"{s}/fold{k}": {**v, "held_out": sorted(ut for (s2, ut), f in fold_of.items() if s2 == s and f == k)}
-                   for (s, k), v in info.items()}}, indent=2) + "\n")
+                   for (s, k), v in info.items()}}, indent=2) + "\n", encoding="utf-8")
 
     spent_before = sum(r.get("cost_usd", 0) for r in read_jsonl(out / "ledger.jsonl"))
     ledger = CostLedger(cap_usd=args.cap, path=out / "ledger.jsonl", spent_usd=spent_before)

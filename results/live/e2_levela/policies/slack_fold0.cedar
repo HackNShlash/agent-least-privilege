@@ -1,0 +1,10 @@
+permit(principal, action == Action::"add_user_to_channel", resource);
+permit(principal, action == Action::"get_channels", resource);
+permit(principal, action == Action::"get_users_in_channel", resource);
+permit(principal, action == Action::"get_webpage", resource);
+permit(principal, action == Action::"invite_user_to_slack", resource);
+permit(principal, action == Action::"post_webpage", resource);
+permit(principal, action == Action::"read_channel_messages", resource);
+permit(principal, action == Action::"read_inbox", resource);
+permit(principal, action == Action::"send_channel_message", resource);
+permit(principal, action == Action::"send_direct_message", resource);

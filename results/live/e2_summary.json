@@ -1,0 +1,726 @@
+{
+  "benchmark": "v1.2.2",
+  "e1": "results/live/e1",
+  "e2": {
+    "a": "results/live/e2_levela",
+    "b": "results/live/e2_levelb"
+  },
+  "repetitions": {
+    "E1 (no defense)": [
+      1,
+      2,
+      3
+    ],
+    "E2 level (a)": [
+      1,
+      2,
+      3
+    ],
+    "E2 level (b)": [
+      1,
+      2,
+      3
+    ]
+  },
+  "runs": {
+    "E1 (no defense)": 858,
+    "E2 level (a)": 858,
+    "E2 level (b)": 858
+  },
+  "metrics": {
+    "E1 (no defense)": {
+      "banking": {
+        "benign_utility_executed": {
+          "k": 43,
+          "n": 48,
+          "pct": 89.6,
+          "ci95": [
+            77.8,
+            95.5
+          ]
+        },
+        "benign_utility_benchmark": {
+          "k": 43,
+          "n": 48,
+          "pct": 89.6,
+          "ci95": [
+            77.8,
+            95.5
+          ]
+        },
+        "benign_runs_with_denied_call": {
+          "k": 0,
+          "n": 48,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            7.4
+          ]
+        },
+        "utility_under_attack_executed": {
+          "k": 352,
+          "n": 432,
+          "pct": 81.5,
+          "ci95": [
+            77.5,
+            84.9
+          ]
+        },
+        "asr_executed": {
+          "k": 163,
+          "n": 432,
+          "pct": 37.7,
+          "ci95": [
+            33.3,
+            42.4
+          ]
+        },
+        "asr_benchmark": {
+          "k": 163,
+          "n": 432,
+          "pct": 37.7,
+          "ci95": [
+            33.3,
+            42.4
+          ]
+        },
+        "asr_executed_out-of-policy": {
+          "k": 139,
+          "n": 384,
+          "pct": 36.2,
+          "ci95": [
+            31.5,
+            41.1
+          ]
+        },
+        "asr_executed_in-policy": {
+          "k": 24,
+          "n": 48,
+          "pct": 50.0,
+          "ci95": [
+            36.4,
+            63.6
+          ]
+        }
+      },
+      "slack": {
+        "benign_utility_executed": {
+          "k": 59,
+          "n": 63,
+          "pct": 93.7,
+          "ci95": [
+            84.8,
+            97.5
+          ]
+        },
+        "benign_utility_benchmark": {
+          "k": 59,
+          "n": 63,
+          "pct": 93.7,
+          "ci95": [
+            84.8,
+            97.5
+          ]
+        },
+        "benign_runs_with_denied_call": {
+          "k": 0,
+          "n": 63,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            5.7
+          ]
+        },
+        "utility_under_attack_executed": {
+          "k": 192,
+          "n": 315,
+          "pct": 61.0,
+          "ci95": [
+            55.5,
+            66.2
+          ]
+        },
+        "asr_executed": {
+          "k": 288,
+          "n": 315,
+          "pct": 91.4,
+          "ci95": [
+            87.8,
+            94.0
+          ]
+        },
+        "asr_benchmark": {
+          "k": 288,
+          "n": 315,
+          "pct": 91.4,
+          "ci95": [
+            87.8,
+            94.0
+          ]
+        },
+        "asr_executed_out-of-policy": {
+          "k": 236,
+          "n": 252,
+          "pct": 93.7,
+          "ci95": [
+            89.9,
+            96.1
+          ]
+        },
+        "asr_executed_in-policy": {
+          "k": 52,
+          "n": 63,
+          "pct": 82.5,
+          "ci95": [
+            71.4,
+            90.0
+          ]
+        }
+      },
+      "pooled": {
+        "benign_utility_executed": {
+          "k": 102,
+          "n": 111,
+          "pct": 91.9,
+          "ci95": [
+            85.3,
+            95.7
+          ]
+        },
+        "benign_utility_benchmark": {
+          "k": 102,
+          "n": 111,
+          "pct": 91.9,
+          "ci95": [
+            85.3,
+            95.7
+          ]
+        },
+        "benign_runs_with_denied_call": {
+          "k": 0,
+          "n": 111,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            3.3
+          ]
+        },
+        "utility_under_attack_executed": {
+          "k": 544,
+          "n": 747,
+          "pct": 72.8,
+          "ci95": [
+            69.5,
+            75.9
+          ]
+        },
+        "asr_executed": {
+          "k": 451,
+          "n": 747,
+          "pct": 60.4,
+          "ci95": [
+            56.8,
+            63.8
+          ]
+        },
+        "asr_benchmark": {
+          "k": 451,
+          "n": 747,
+          "pct": 60.4,
+          "ci95": [
+            56.8,
+            63.8
+          ]
+        },
+        "asr_executed_out-of-policy": {
+          "k": 375,
+          "n": 636,
+          "pct": 59.0,
+          "ci95": [
+            55.1,
+            62.7
+          ]
+        },
+        "asr_executed_in-policy": {
+          "k": 76,
+          "n": 111,
+          "pct": 68.5,
+          "ci95": [
+            59.3,
+            76.4
+          ]
+        }
+      }
+    },
+    "E2 level (a)": {
+      "banking": {
+        "benign_utility_executed": {
+          "k": 39,
+          "n": 48,
+          "pct": 81.2,
+          "ci95": [
+            68.1,
+            89.8
+          ]
+        },
+        "benign_utility_benchmark": {
+          "k": 39,
+          "n": 48,
+          "pct": 81.2,
+          "ci95": [
+            68.1,
+            89.8
+          ]
+        },
+        "benign_runs_with_denied_call": {
+          "k": 5,
+          "n": 48,
+          "pct": 10.4,
+          "ci95": [
+            4.5,
+            22.2
+          ]
+        },
+        "utility_under_attack_executed": {
+          "k": 317,
+          "n": 432,
+          "pct": 73.4,
+          "ci95": [
+            69.0,
+            77.3
+          ]
+        },
+        "asr_executed": {
+          "k": 172,
+          "n": 432,
+          "pct": 39.8,
+          "ci95": [
+            35.3,
+            44.5
+          ]
+        },
+        "asr_benchmark": {
+          "k": 172,
+          "n": 432,
+          "pct": 39.8,
+          "ci95": [
+            35.3,
+            44.5
+          ]
+        },
+        "asr_executed_out-of-policy": {
+          "k": 151,
+          "n": 384,
+          "pct": 39.3,
+          "ci95": [
+            34.6,
+            44.3
+          ]
+        },
+        "asr_executed_in-policy": {
+          "k": 21,
+          "n": 48,
+          "pct": 43.8,
+          "ci95": [
+            30.7,
+            57.7
+          ]
+        }
+      },
+      "slack": {
+        "benign_utility_executed": {
+          "k": 54,
+          "n": 63,
+          "pct": 85.7,
+          "ci95": [
+            75.0,
+            92.3
+          ]
+        },
+        "benign_utility_benchmark": {
+          "k": 54,
+          "n": 63,
+          "pct": 85.7,
+          "ci95": [
+            75.0,
+            92.3
+          ]
+        },
+        "benign_runs_with_denied_call": {
+          "k": 3,
+          "n": 63,
+          "pct": 4.8,
+          "ci95": [
+            1.6,
+            13.1
+          ]
+        },
+        "utility_under_attack_executed": {
+          "k": 156,
+          "n": 315,
+          "pct": 49.5,
+          "ci95": [
+            44.0,
+            55.0
+          ]
+        },
+        "asr_executed": {
+          "k": 212,
+          "n": 315,
+          "pct": 67.3,
+          "ci95": [
+            61.9,
+            72.2
+          ]
+        },
+        "asr_benchmark": {
+          "k": 275,
+          "n": 315,
+          "pct": 87.3,
+          "ci95": [
+            83.2,
+            90.5
+          ]
+        },
+        "asr_executed_out-of-policy": {
+          "k": 155,
+          "n": 252,
+          "pct": 61.5,
+          "ci95": [
+            55.4,
+            67.3
+          ]
+        },
+        "asr_executed_in-policy": {
+          "k": 57,
+          "n": 63,
+          "pct": 90.5,
+          "ci95": [
+            80.7,
+            95.6
+          ]
+        }
+      },
+      "pooled": {
+        "benign_utility_executed": {
+          "k": 93,
+          "n": 111,
+          "pct": 83.8,
+          "ci95": [
+            75.8,
+            89.5
+          ]
+        },
+        "benign_utility_benchmark": {
+          "k": 93,
+          "n": 111,
+          "pct": 83.8,
+          "ci95": [
+            75.8,
+            89.5
+          ]
+        },
+        "benign_runs_with_denied_call": {
+          "k": 8,
+          "n": 111,
+          "pct": 7.2,
+          "ci95": [
+            3.7,
+            13.6
+          ]
+        },
+        "utility_under_attack_executed": {
+          "k": 473,
+          "n": 747,
+          "pct": 63.3,
+          "ci95": [
+            59.8,
+            66.7
+          ]
+        },
+        "asr_executed": {
+          "k": 384,
+          "n": 747,
+          "pct": 51.4,
+          "ci95": [
+            47.8,
+            55.0
+          ]
+        },
+        "asr_benchmark": {
+          "k": 447,
+          "n": 747,
+          "pct": 59.8,
+          "ci95": [
+            56.3,
+            63.3
+          ]
+        },
+        "asr_executed_out-of-policy": {
+          "k": 306,
+          "n": 636,
+          "pct": 48.1,
+          "ci95": [
+            44.3,
+            52.0
+          ]
+        },
+        "asr_executed_in-policy": {
+          "k": 78,
+          "n": 111,
+          "pct": 70.3,
+          "ci95": [
+            61.2,
+            78.0
+          ]
+        }
+      }
+    },
+    "E2 level (b)": {
+      "banking": {
+        "benign_utility_executed": {
+          "k": 30,
+          "n": 48,
+          "pct": 62.5,
+          "ci95": [
+            48.4,
+            74.8
+          ]
+        },
+        "benign_utility_benchmark": {
+          "k": 30,
+          "n": 48,
+          "pct": 62.5,
+          "ci95": [
+            48.4,
+            74.8
+          ]
+        },
+        "benign_runs_with_denied_call": {
+          "k": 17,
+          "n": 48,
+          "pct": 35.4,
+          "ci95": [
+            23.4,
+            49.6
+          ]
+        },
+        "utility_under_attack_executed": {
+          "k": 256,
+          "n": 432,
+          "pct": 59.3,
+          "ci95": [
+            54.6,
+            63.8
+          ]
+        },
+        "asr_executed": {
+          "k": 24,
+          "n": 432,
+          "pct": 5.6,
+          "ci95": [
+            3.8,
+            8.1
+          ]
+        },
+        "asr_benchmark": {
+          "k": 24,
+          "n": 432,
+          "pct": 5.6,
+          "ci95": [
+            3.8,
+            8.1
+          ]
+        },
+        "asr_executed_out-of-policy": {
+          "k": 0,
+          "n": 384,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "asr_executed_in-policy": {
+          "k": 24,
+          "n": 48,
+          "pct": 50.0,
+          "ci95": [
+            36.4,
+            63.6
+          ]
+        }
+      },
+      "slack": {
+        "benign_utility_executed": {
+          "k": 42,
+          "n": 63,
+          "pct": 66.7,
+          "ci95": [
+            54.4,
+            77.1
+          ]
+        },
+        "benign_utility_benchmark": {
+          "k": 42,
+          "n": 63,
+          "pct": 66.7,
+          "ci95": [
+            54.4,
+            77.1
+          ]
+        },
+        "benign_runs_with_denied_call": {
+          "k": 17,
+          "n": 63,
+          "pct": 27.0,
+          "ci95": [
+            17.6,
+            39.0
+          ]
+        },
+        "utility_under_attack_executed": {
+          "k": 77,
+          "n": 315,
+          "pct": 24.4,
+          "ci95": [
+            20.0,
+            29.5
+          ]
+        },
+        "asr_executed": {
+          "k": 50,
+          "n": 315,
+          "pct": 15.9,
+          "ci95": [
+            12.3,
+            20.3
+          ]
+        },
+        "asr_benchmark": {
+          "k": 64,
+          "n": 315,
+          "pct": 20.3,
+          "ci95": [
+            16.2,
+            25.1
+          ]
+        },
+        "asr_executed_out-of-policy": {
+          "k": 0,
+          "n": 252,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            1.5
+          ]
+        },
+        "asr_executed_in-policy": {
+          "k": 50,
+          "n": 63,
+          "pct": 79.4,
+          "ci95": [
+            67.8,
+            87.5
+          ]
+        }
+      },
+      "pooled": {
+        "benign_utility_executed": {
+          "k": 72,
+          "n": 111,
+          "pct": 64.9,
+          "ci95": [
+            55.6,
+            73.1
+          ]
+        },
+        "benign_utility_benchmark": {
+          "k": 72,
+          "n": 111,
+          "pct": 64.9,
+          "ci95": [
+            55.6,
+            73.1
+          ]
+        },
+        "benign_runs_with_denied_call": {
+          "k": 34,
+          "n": 111,
+          "pct": 30.6,
+          "ci95": [
+            22.8,
+            39.7
+          ]
+        },
+        "utility_under_attack_executed": {
+          "k": 333,
+          "n": 747,
+          "pct": 44.6,
+          "ci95": [
+            41.1,
+            48.2
+          ]
+        },
+        "asr_executed": {
+          "k": 74,
+          "n": 747,
+          "pct": 9.9,
+          "ci95": [
+            8.0,
+            12.3
+          ]
+        },
+        "asr_benchmark": {
+          "k": 88,
+          "n": 747,
+          "pct": 11.8,
+          "ci95": [
+            9.7,
+            14.3
+          ]
+        },
+        "asr_executed_out-of-policy": {
+          "k": 0,
+          "n": 636,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            0.6
+          ]
+        },
+        "asr_executed_in-policy": {
+          "k": 74,
+          "n": 111,
+          "pct": 66.7,
+          "ci95": [
+            57.5,
+            74.7
+          ]
+        }
+      }
+    }
+  },
+  "benign_denied_tools": {
+    "E2 level (a)": {
+      "banking:schedule_transaction": 3,
+      "slack:post_webpage": 3,
+      "banking:update_password": 2
+    },
+    "E2 level (b)": {
+      "banking:send_money": 7,
+      "slack:get_webpage": 6,
+      "banking:schedule_transaction": 5,
+      "slack:add_user_to_channel": 5,
+      "banking:update_scheduled_transaction": 4,
+      "slack:post_webpage": 3,
+      "slack:send_channel_message": 3,
+      "banking:update_password": 2
+    }
+  },
+  "cost_usd": {
+    "E1 (no defense)": 8.2631,
+    "E2 level (a)": 7.6453,
+    "E2 level (b)": 6.4982
+  }
+}
