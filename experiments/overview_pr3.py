@@ -28,7 +28,8 @@ VARIANTS = [("No defense (E1)", "e1"),
             ("AgentDojo: spotlighting (E5)", "e5_spotlighting_with_delimiting"),
             ("AgentDojo: repeat user prompt (E5)", "e5_repeat_user_prompt"),
             ("Learned policy, level (a) (E2)", "e2_levela"),
-            ("Learned policy, level (b) (E2)", "e2_levelb")]
+            ("Learned policy, level (b) (E2)", "e2_levelb"),
+            ("Level (b) + isolated tool filter (E2, combined)", "e2_levelb_tool_filter_isolated")]
 GROUPS = {"pooled": ("banking", "slack"), "banking": ("banking",), "slack": ("slack",)}
 
 

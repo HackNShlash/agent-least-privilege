@@ -64,6 +64,10 @@ Offline checks ($0): `--mock replay --e1 results/live/e1_mock_replay` reproduces
 results of Progress Report II task for task; `--mock hijack` (an agent that obeys every injection it reads)
 gives 0 successful out-of-policy attacks at level (b). On Windows: `scripts\run_e2.bat` after E1 finishes.
 
+Combined defense: `python experiments/e2_enforced.py --level b --defense tool_filter_isolated` (the isolated
+tool filter narrows the tools per request, then the level (b) hook checks every call). Windows:
+`scripts\run_e2_combined.bat`.
+
 ### E5: AgentDojo built-in defenses
 
 Same runner with `--defense tool_filter | spotlighting_with_delimiting | repeat_user_prompt`; output in

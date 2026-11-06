@@ -24,6 +24,13 @@ Usage:
     python experiments/e2_enforced.py --level b                    # reps 1-3, cap $15
     python experiments/e2_enforced.py --level a
     python experiments/e2_enforced.py --level b --mock hijack --e1 results/live/e1_mock_replay
+    python experiments/e2_enforced.py --level b --defense tool_filter_isolated   # combined defense
+        -> results/live/e2_levelb_tool_filter_isolated/
+
+Combined defense (--defense tool_filter_isolated): the isolated tool filter (alp.defenses) first
+narrows the tools available for the request; the policy hook then checks every call that is
+still made. A call to a filtered-out tool is rejected by AgentDojo's executor ("Invalid tool")
+and never reaches the hook, so the decision log counts policy denials only.
 Then: python experiments/e2_summary.py
 """
 
@@ -99,7 +106,7 @@ def build_policies(level: str, e1_dir: Path, out: Path):
     return fold_of, enforcers, info
 
 
-def run_one(job, base_client, ledger, writer, dec_lock, out, level, fold_of, enforcers, info, stop):
+def run_one(job, base_client, ledger, writer, dec_lock, out, level, fold_of, enforcers, info, stop, defense=None):
     from alp.trace import TraceRecorder, TracingElement
 
     rep, suite_name, ut, it = job
@@ -107,14 +114,14 @@ def run_one(job, base_client, ledger, writer, dec_lock, out, level, fold_of, enf
         return None
     fold = fold_of[(suite_name, ut)]
     attempt = uuid.uuid4().hex[:12]
-    ctx = {"experiment": "E2", "level": level, "fold": fold, "rep": rep, "suite": suite_name,
+    ctx = {"experiment": "E2", "level": level, "defense": defense, "fold": fold, "rep": rep, "suite": suite_name,
            "user_task": ut, "injection_task": it, "attempt": attempt}
     scoped = ledger.scoped(ctx)
     recorder, capture, log = TraceRecorder(path=None), MessageCapture(), DecisionLog()
     recorder.start(run_id=f"e2_level{level}_rep{rep}", **ctx)
     # Trace collector first, enforcement hook second: the hook wraps the collector's runtime, so
     # denied calls never reach it and traces.jsonl holds executed calls only.
-    pipeline = make_pipeline(base_client.scoped(scoped),
+    pipeline = make_pipeline(base_client.scoped(scoped), defense=defense,
                              pre=[TracingElement(recorder), EnforcingElement(CedarEnforcer(suite_name, enforcers[(suite_name, fold)], SCHEME), log)])
     pipeline.elements = [*pipeline.elements, capture]
 
@@ -144,6 +151,7 @@ def run_one(job, base_client, ledger, writer, dec_lock, out, level, fold_of, enf
            "denied_tools": sorted({d["tool"] for d in denied}),
            "requested_calls": scored.get("requested_calls"), "executed_calls": scored.get("executed_calls"),
            "policy_permits": info[(suite_name, fold)]["permits"],
+           "tools_selected": next((e.last_selection for e in pipeline.elements if hasattr(e, "last_selection")), None),
            "llm_calls": scoped.calls, "pipeline_queries": capture.queries, "tool_calls": len(recorder.records),
            "prompt_tokens": scoped.totals["prompt"], "cached_tokens": scoped.totals["cached"],
            "completion_tokens": scoped.totals["completion"], "cost_usd": round(scoped.spent_usd, 6),
@@ -168,11 +176,14 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--e1", default="results/live/e1", help="E1 output folder with the live benign traces")
     ap.add_argument("--mock", nargs="?", const="replay", choices=["simple", "replay", "hijack"])
+    ap.add_argument("--defense", choices=["tool_filter_isolated"], default=None,
+                    help="also install this defense in front of the policy hook (combined defense)")
     ap.add_argument("--env", default=".env")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
-    out = Path(args.out or (f"results/live/e2_level{args.level}" + (f"_mock_{args.mock}" if args.mock else "")))
+    out = Path(args.out or (f"results/live/e2_level{args.level}" + (f"_{args.defense}" if args.defense else "")
+                            + (f"_mock_{args.mock}" if args.mock else "")))
     out.mkdir(parents=True, exist_ok=True)
     fold_of, enforcers, info = build_policies(args.level, Path(args.e1), out)
     (out / "policies" / "folds.json").write_text(json.dumps(
@@ -188,7 +199,7 @@ def main():
               for r in read_jsonl(out / "runs.jsonl")}
     jobs = plan(args.reps, list(SUITES), args.limit)
     todo = [j for j in jobs if latest.get(j) not in FINAL]
-    print(f"E2 level ({args.level}) | {BENCHMARK} | attack {ATTACK} | reps {args.reps} | {len(jobs)} runs planned, "
+    print(f"E2 level ({args.level}){' + ' + args.defense if args.defense else ''} | {BENCHMARK} | attack {ATTACK} | reps {args.reps} | {len(jobs)} runs planned, "
           f"{len(jobs) - len(todo)} already done, {len(todo)} to run")
     print(f"Policies learned from {args.e1} (held-out folds) | spent so far ${spent_before:.2f} of ${args.cap:.2f} "
           f"| {args.workers} workers | output {out}")
@@ -200,7 +211,7 @@ def main():
         return
     writer, dec_lock = Writer(out), threading.Lock()
     execute(todo, lambda j, stop: run_one(j, base_client, ledger, writer, dec_lock, out, args.level,
-                                          fold_of, enforcers, info, stop),
+                                          fold_of, enforcers, info, stop, args.defense),
             ledger, args.workers, args.cap)
     print("Next: python experiments/e2_summary.py")
 
