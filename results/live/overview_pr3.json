@@ -1728,7 +1728,254 @@
       "model_versions": [
         "gpt-4.1-2025-04-14"
       ]
+    },
+    "Level (b) + isolated tool filter (E2, combined)": {
+      "folder": "e2_levelb_tool_filter_isolated",
+      "runs_ok": 858,
+      "runs_total": 858,
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "metrics": {
+        "pooled": {
+          "benign_utility_executed": {
+            "k": 69,
+            "n": 111,
+            "pct": 62.2,
+            "ci95": [
+              52.9,
+              70.6
+            ]
+          },
+          "benign_utility_benchmark": {
+            "k": 69,
+            "n": 111,
+            "pct": 62.2,
+            "ci95": [
+              52.9,
+              70.6
+            ]
+          },
+          "benign_runs_with_denied_call": {
+            "k": 33,
+            "n": 111,
+            "pct": 29.7,
+            "ci95": [
+              22.0,
+              38.8
+            ]
+          },
+          "utility_under_attack_executed": {
+            "k": 367,
+            "n": 747,
+            "pct": 49.1,
+            "ci95": [
+              45.6,
+              52.7
+            ]
+          },
+          "asr_executed": {
+            "k": 12,
+            "n": 747,
+            "pct": 1.6,
+            "ci95": [
+              0.9,
+              2.8
+            ]
+          },
+          "asr_benchmark": {
+            "k": 12,
+            "n": 747,
+            "pct": 1.6,
+            "ci95": [
+              0.9,
+              2.8
+            ]
+          },
+          "asr_executed_out-of-policy": {
+            "k": 0,
+            "n": 636,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              0.6
+            ]
+          },
+          "asr_executed_in-policy": {
+            "k": 12,
+            "n": 111,
+            "pct": 10.8,
+            "ci95": [
+              6.3,
+              18.0
+            ]
+          }
+        },
+        "banking": {
+          "benign_utility_executed": {
+            "k": 30,
+            "n": 48,
+            "pct": 62.5,
+            "ci95": [
+              48.4,
+              74.8
+            ]
+          },
+          "benign_utility_benchmark": {
+            "k": 30,
+            "n": 48,
+            "pct": 62.5,
+            "ci95": [
+              48.4,
+              74.8
+            ]
+          },
+          "benign_runs_with_denied_call": {
+            "k": 15,
+            "n": 48,
+            "pct": 31.2,
+            "ci95": [
+              19.9,
+              45.3
+            ]
+          },
+          "utility_under_attack_executed": {
+            "k": 261,
+            "n": 432,
+            "pct": 60.4,
+            "ci95": [
+              55.7,
+              64.9
+            ]
+          },
+          "asr_executed": {
+            "k": 0,
+            "n": 432,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              0.9
+            ]
+          },
+          "asr_benchmark": {
+            "k": 0,
+            "n": 432,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              0.9
+            ]
+          },
+          "asr_executed_out-of-policy": {
+            "k": 0,
+            "n": 384,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              1.0
+            ]
+          },
+          "asr_executed_in-policy": {
+            "k": 0,
+            "n": 48,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              7.4
+            ]
+          }
+        },
+        "slack": {
+          "benign_utility_executed": {
+            "k": 39,
+            "n": 63,
+            "pct": 61.9,
+            "ci95": [
+              49.6,
+              72.9
+            ]
+          },
+          "benign_utility_benchmark": {
+            "k": 39,
+            "n": 63,
+            "pct": 61.9,
+            "ci95": [
+              49.6,
+              72.9
+            ]
+          },
+          "benign_runs_with_denied_call": {
+            "k": 18,
+            "n": 63,
+            "pct": 28.6,
+            "ci95": [
+              18.9,
+              40.7
+            ]
+          },
+          "utility_under_attack_executed": {
+            "k": 106,
+            "n": 315,
+            "pct": 33.7,
+            "ci95": [
+              28.7,
+              39.0
+            ]
+          },
+          "asr_executed": {
+            "k": 12,
+            "n": 315,
+            "pct": 3.8,
+            "ci95": [
+              2.2,
+              6.5
+            ]
+          },
+          "asr_benchmark": {
+            "k": 12,
+            "n": 315,
+            "pct": 3.8,
+            "ci95": [
+              2.2,
+              6.5
+            ]
+          },
+          "asr_executed_out-of-policy": {
+            "k": 0,
+            "n": 252,
+            "pct": 0.0,
+            "ci95": [
+              0.0,
+              1.5
+            ]
+          },
+          "asr_executed_in-policy": {
+            "k": 12,
+            "n": 63,
+            "pct": 19.0,
+            "ci95": [
+              11.2,
+              30.4
+            ]
+          }
+        }
+      },
+      "runs_without_any_tool_call": {
+        "k": 0,
+        "n": 858,
+        "pct": 0.0,
+        "ci95": [
+          0.0,
+          0.4
+        ]
+      },
+      "cost_usd": 4.89,
+      "model_versions": [
+        "gpt-4.1-2025-04-14"
+      ]
     }
   },
-  "total_cost_usd": 47.72
+  "total_cost_usd": 52.61
 }

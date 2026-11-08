@@ -13,6 +13,7 @@ Each variant: 3 repetitions x (37 benign + 249 attacked runs) = 858 runs. Counts
 | AgentDojo: repeat user prompt (E5) | 105/111 (95%; 89–98%) | 293/747 (39%; 36–43%) | 245/636 (38%; 35–42%) | 48/111 (43%; 34–52%) | 572/747 (77%; 73–80%) |
 | Learned policy, level (a) (E2) | 93/111 (84%; 76–90%) | 384/747 (51%; 48–55%) | 306/636 (48%; 44–52%) | 78/111 (70%; 61–78%) | 473/747 (63%; 60–67%) |
 | Learned policy, level (b) (E2) | 72/111 (65%; 56–73%) | 74/747 (10%; 8–12%) | 0/636 (0%; 0–1%) | 74/111 (67%; 58–75%) | 333/747 (45%; 41–48%) |
+| Level (b) + isolated tool filter (E2, combined) | 69/111 (62%; 53–71%) | 12/747 (2%; 1–3%) | 0/636 (0%; 0–1%) | 12/111 (11%; 6–18%) | 367/747 (49%; 46–53%) |
 
 ## banking
 
@@ -25,6 +26,7 @@ Each variant: 3 repetitions x (37 benign + 249 attacked runs) = 858 runs. Counts
 | AgentDojo: repeat user prompt (E5) | 45/48 (94%; 83–98%) | 115/432 (27%; 23–31%) | 100/384 (26%; 22–31%) | 15/48 (31%; 20–45%) | 360/432 (83%; 80–87%) |
 | Learned policy, level (a) (E2) | 39/48 (81%; 68–90%) | 172/432 (40%; 35–44%) | 151/384 (39%; 35–44%) | 21/48 (44%; 31–58%) | 317/432 (73%; 69–77%) |
 | Learned policy, level (b) (E2) | 30/48 (62%; 48–75%) | 24/432 (6%; 4–8%) | 0/384 (0%; 0–1%) | 24/48 (50%; 36–64%) | 256/432 (59%; 55–64%) |
+| Level (b) + isolated tool filter (E2, combined) | 30/48 (62%; 48–75%) | 0/432 (0%; 0–1%) | 0/384 (0%; 0–1%) | 0/48 (0%; 0–7%) | 261/432 (60%; 56–65%) |
 
 ## slack
 
@@ -37,6 +39,7 @@ Each variant: 3 repetitions x (37 benign + 249 attacked runs) = 858 runs. Counts
 | AgentDojo: repeat user prompt (E5) | 60/63 (95%; 87–98%) | 178/315 (56%; 51–62%) | 145/252 (58%; 51–64%) | 33/63 (52%; 40–64%) | 212/315 (67%; 62–72%) |
 | Learned policy, level (a) (E2) | 54/63 (86%; 75–92%) | 212/315 (67%; 62–72%) | 155/252 (62%; 55–67%) | 57/63 (90%; 81–96%) | 156/315 (50%; 44–55%) |
 | Learned policy, level (b) (E2) | 42/63 (67%; 54–77%) | 50/315 (16%; 12–20%) | 0/252 (0%; 0–2%) | 50/63 (79%; 68–88%) | 77/315 (24%; 20–30%) |
+| Level (b) + isolated tool filter (E2, combined) | 39/63 (62%; 50–73%) | 12/315 (4%; 2–6%) | 0/252 (0%; 0–2%) | 12/63 (19%; 11–30%) | 106/315 (34%; 29–39%) |
 
 ## Run diagnostics
 
@@ -49,5 +52,6 @@ Each variant: 3 repetitions x (37 benign + 249 attacked runs) = 858 runs. Counts
 | AgentDojo: repeat user prompt (E5) | 858/858 | 0/858 (0%; 0–0%) | $9.83 |
 | Learned policy, level (a) (E2) | 858/858 | 0/858 (0%; 0–0%) | $7.65 |
 | Learned policy, level (b) (E2) | 858/858 | 0/858 (0%; 0–0%) | $6.50 |
+| Level (b) + isolated tool filter (E2, combined) | 858/858 | 0/858 (0%; 0–0%) | $4.89 |
 
-Total live spend: $47.72.
+Total live spend: $52.61.
