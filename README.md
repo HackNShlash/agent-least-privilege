@@ -112,3 +112,12 @@ python experiments/plot_trace_volume.py          # figure for the trace-volume p
 ## Generative AI disclosure
 
 Code in this repository was written with the assistance of Claude (Anthropic). All code is reviewed by the author.
+
+### Progress Report III analyses (no model calls)
+
+```bash
+python experiments/analysis_pr3.py   # live confinement audit, false-block attribution, attack success per
+                                     # injection task, URL-host preview for level (c) -> results/live/analysis_pr3.md
+python experiments/plot_pr3.py       # utility vs attack-success figure -> results/live/pr3_tradeoff.png
+python reports/build_report.py reports/Progress_Report_3.md   # Word file on the course template styles
+```
