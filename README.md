@@ -68,6 +68,28 @@ Combined defense: `python experiments/e2_enforced.py --level b --defense tool_fi
 tool filter narrows the tools per request, then the level (b) hook checks every call). Windows:
 `scripts\run_e2_combined.bat`.
 
+### E3: level (c) and the policy-level sweep
+
+Level (c) generalizes destinations with four rules (`src/alp/spec.py`, `LEVEL_C_RULES`): URL host, payee the
+account has already paid, workspace member, existing internal channel. Whether a value is in a class is read
+from the task environment at the start of the run (`src/alp/facts.py`) and passed to Cedar as a context
+attribute; Cedar still makes every decision.
+
+```bash
+python experiments/level_c_check.py              # hazard tests per rule + engine checks, $0 -> results/live/level_c_check.md
+python experiments/e2_enforced.py --level c      # E3 live, 3 repetitions -> results/live/e3_levelc/
+python experiments/e3_summary.py                 # (a)/(b)/(c) sweep, audit, decision rule -> results/live/e3_summary.md
+```
+Windows: `scripts\run_e3.bat` (runs the hazard tests first and stops if a rule fails).
+
+### E4: trace volume
+
+```bash
+python experiments/e4_volume.py                  # replay curve from E1 traces ($0) + any live points -> results/live/e4_summary.md
+python experiments/e2_enforced.py --level b --train-fraction 0.5 --benign-only   # one live point -> results/live/e4_levelb_f50/
+```
+Windows: `scripts\run_e4.bat` (levels b and c at 25/50/75% of training tasks, benign runs only).
+
 ### E5: AgentDojo built-in defenses
 
 Same runner with `--defense tool_filter | spotlighting_with_delimiting | repeat_user_prompt`; output in

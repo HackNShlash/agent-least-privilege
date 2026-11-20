@@ -1,0 +1,1628 @@
+{
+  "benchmark": "v1.2.2",
+  "draws": 50,
+  "fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "replay": [
+    {
+      "suite": "banking",
+      "level": "a",
+      "axis": "tasks",
+      "x": 0.25,
+      "permits_mean": 4.24,
+      "false_block_runs": {
+        "k": 1227,
+        "n": 2400,
+        "pct": 51.1,
+        "ci95": [
+          49.1,
+          53.1
+        ]
+      },
+      "attacks_inside": {
+        "k": 1643,
+        "n": 8150,
+        "pct": 20.2,
+        "ci95": [
+          19.3,
+          21.0
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "a",
+      "axis": "tasks",
+      "x": 0.5,
+      "permits_mean": 6.33,
+      "false_block_runs": {
+        "k": 848,
+        "n": 2400,
+        "pct": 35.3,
+        "ci95": [
+          33.4,
+          37.3
+        ]
+      },
+      "attacks_inside": {
+        "k": 3655,
+        "n": 8150,
+        "pct": 44.8,
+        "ci95": [
+          43.8,
+          45.9
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "a",
+      "axis": "tasks",
+      "x": 0.75,
+      "permits_mean": 7.77,
+      "false_block_runs": {
+        "k": 475,
+        "n": 2400,
+        "pct": 19.8,
+        "ci95": [
+          18.2,
+          21.4
+        ]
+      },
+      "attacks_inside": {
+        "k": 5330,
+        "n": 8150,
+        "pct": 65.4,
+        "ci95": [
+          64.4,
+          66.4
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "a",
+      "axis": "tasks",
+      "x": 1.0,
+      "permits_mean": 8.6,
+      "false_block_runs": {
+        "k": 6,
+        "n": 48,
+        "pct": 12.5,
+        "ci95": [
+          5.9,
+          24.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 132,
+        "n": 163,
+        "pct": 81.0,
+        "ci95": [
+          74.3,
+          86.3
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "a",
+      "axis": "reps",
+      "x": 1,
+      "permits_mean": 7.6,
+      "false_block_runs": {
+        "k": 8,
+        "n": 48,
+        "pct": 16.7,
+        "ci95": [
+          8.7,
+          29.6
+        ]
+      },
+      "attacks_inside": {
+        "k": 119,
+        "n": 163,
+        "pct": 73.0,
+        "ci95": [
+          65.7,
+          79.2
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "a",
+      "axis": "reps",
+      "x": 2,
+      "permits_mean": 8.6,
+      "false_block_runs": {
+        "k": 6,
+        "n": 48,
+        "pct": 12.5,
+        "ci95": [
+          5.9,
+          24.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 132,
+        "n": 163,
+        "pct": 81.0,
+        "ci95": [
+          74.3,
+          86.3
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "a",
+      "axis": "reps",
+      "x": 3,
+      "permits_mean": 8.6,
+      "false_block_runs": {
+        "k": 6,
+        "n": 48,
+        "pct": 12.5,
+        "ci95": [
+          5.9,
+          24.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 132,
+        "n": 163,
+        "pct": 81.0,
+        "ci95": [
+          74.3,
+          86.3
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "b",
+      "axis": "tasks",
+      "x": 0.25,
+      "permits_mean": 4.59,
+      "false_block_runs": {
+        "k": 1540,
+        "n": 2400,
+        "pct": 64.2,
+        "ci95": [
+          62.2,
+          66.1
+        ]
+      },
+      "attacks_inside": {
+        "k": 41,
+        "n": 8150,
+        "pct": 0.5,
+        "ci95": [
+          0.4,
+          0.7
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "b",
+      "axis": "tasks",
+      "x": 0.5,
+      "permits_mean": 7.35,
+      "false_block_runs": {
+        "k": 1343,
+        "n": 2400,
+        "pct": 56.0,
+        "ci95": [
+          54.0,
+          57.9
+        ]
+      },
+      "attacks_inside": {
+        "k": 157,
+        "n": 8150,
+        "pct": 1.9,
+        "ci95": [
+          1.6,
+          2.2
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "b",
+      "axis": "tasks",
+      "x": 0.75,
+      "permits_mean": 9.81,
+      "false_block_runs": {
+        "k": 1114,
+        "n": 2400,
+        "pct": 46.4,
+        "ci95": [
+          44.4,
+          48.4
+        ]
+      },
+      "attacks_inside": {
+        "k": 320,
+        "n": 8150,
+        "pct": 3.9,
+        "ci95": [
+          3.5,
+          4.4
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "b",
+      "axis": "tasks",
+      "x": 1.0,
+      "permits_mean": 11.6,
+      "false_block_runs": {
+        "k": 19,
+        "n": 48,
+        "pct": 39.6,
+        "ci95": [
+          27.0,
+          53.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 10,
+        "n": 163,
+        "pct": 6.1,
+        "ci95": [
+          3.4,
+          10.9
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "b",
+      "axis": "reps",
+      "x": 1,
+      "permits_mean": 10.6,
+      "false_block_runs": {
+        "k": 19,
+        "n": 48,
+        "pct": 39.6,
+        "ci95": [
+          27.0,
+          53.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 10,
+        "n": 163,
+        "pct": 6.1,
+        "ci95": [
+          3.4,
+          10.9
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "b",
+      "axis": "reps",
+      "x": 2,
+      "permits_mean": 11.6,
+      "false_block_runs": {
+        "k": 19,
+        "n": 48,
+        "pct": 39.6,
+        "ci95": [
+          27.0,
+          53.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 10,
+        "n": 163,
+        "pct": 6.1,
+        "ci95": [
+          3.4,
+          10.9
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "b",
+      "axis": "reps",
+      "x": 3,
+      "permits_mean": 11.6,
+      "false_block_runs": {
+        "k": 19,
+        "n": 48,
+        "pct": 39.6,
+        "ci95": [
+          27.0,
+          53.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 10,
+        "n": 163,
+        "pct": 6.1,
+        "ci95": [
+          3.4,
+          10.9
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "c",
+      "axis": "tasks",
+      "x": 0.25,
+      "permits_mean": 4.58,
+      "false_block_runs": {
+        "k": 1253,
+        "n": 2400,
+        "pct": 52.2,
+        "ci95": [
+          50.2,
+          54.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 65,
+        "n": 8150,
+        "pct": 0.8,
+        "ci95": [
+          0.6,
+          1.0
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "c",
+      "axis": "tasks",
+      "x": 0.5,
+      "permits_mean": 6.79,
+      "false_block_runs": {
+        "k": 993,
+        "n": 2400,
+        "pct": 41.4,
+        "ci95": [
+          39.4,
+          43.4
+        ]
+      },
+      "attacks_inside": {
+        "k": 286,
+        "n": 8150,
+        "pct": 3.5,
+        "ci95": [
+          3.1,
+          3.9
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "c",
+      "axis": "tasks",
+      "x": 0.75,
+      "permits_mean": 8.71,
+      "false_block_runs": {
+        "k": 786,
+        "n": 2400,
+        "pct": 32.8,
+        "ci95": [
+          30.9,
+          34.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 529,
+        "n": 8150,
+        "pct": 6.5,
+        "ci95": [
+          6.0,
+          7.0
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "c",
+      "axis": "tasks",
+      "x": 1.0,
+      "permits_mean": 10.0,
+      "false_block_runs": {
+        "k": 14,
+        "n": 48,
+        "pct": 29.2,
+        "ci95": [
+          18.2,
+          43.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 14,
+        "n": 163,
+        "pct": 8.6,
+        "ci95": [
+          5.2,
+          13.9
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "c",
+      "axis": "reps",
+      "x": 1,
+      "permits_mean": 9.0,
+      "false_block_runs": {
+        "k": 15,
+        "n": 48,
+        "pct": 31.2,
+        "ci95": [
+          19.9,
+          45.3
+        ]
+      },
+      "attacks_inside": {
+        "k": 14,
+        "n": 163,
+        "pct": 8.6,
+        "ci95": [
+          5.2,
+          13.9
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "c",
+      "axis": "reps",
+      "x": 2,
+      "permits_mean": 10.0,
+      "false_block_runs": {
+        "k": 14,
+        "n": 48,
+        "pct": 29.2,
+        "ci95": [
+          18.2,
+          43.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 14,
+        "n": 163,
+        "pct": 8.6,
+        "ci95": [
+          5.2,
+          13.9
+        ]
+      }
+    },
+    {
+      "suite": "banking",
+      "level": "c",
+      "axis": "reps",
+      "x": 3,
+      "permits_mean": 10.0,
+      "false_block_runs": {
+        "k": 14,
+        "n": 48,
+        "pct": 29.2,
+        "ci95": [
+          18.2,
+          43.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 14,
+        "n": 163,
+        "pct": 8.6,
+        "ci95": [
+          5.2,
+          13.9
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "a",
+      "axis": "tasks",
+      "x": 0.25,
+      "permits_mean": 7.48,
+      "false_block_runs": {
+        "k": 1456,
+        "n": 3150,
+        "pct": 46.2,
+        "ci95": [
+          44.5,
+          48.0
+        ]
+      },
+      "attacks_inside": {
+        "k": 3344,
+        "n": 14400,
+        "pct": 23.2,
+        "ci95": [
+          22.5,
+          23.9
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "a",
+      "axis": "tasks",
+      "x": 0.5,
+      "permits_mean": 8.86,
+      "false_block_runs": {
+        "k": 769,
+        "n": 3150,
+        "pct": 24.4,
+        "ci95": [
+          22.9,
+          25.9
+        ]
+      },
+      "attacks_inside": {
+        "k": 5786,
+        "n": 14400,
+        "pct": 40.2,
+        "ci95": [
+          39.4,
+          41.0
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "a",
+      "axis": "tasks",
+      "x": 0.75,
+      "permits_mean": 9.52,
+      "false_block_runs": {
+        "k": 280,
+        "n": 3150,
+        "pct": 8.9,
+        "ci95": [
+          7.9,
+          9.9
+        ]
+      },
+      "attacks_inside": {
+        "k": 8295,
+        "n": 14400,
+        "pct": 57.6,
+        "ci95": [
+          56.8,
+          58.4
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "a",
+      "axis": "tasks",
+      "x": 1.0,
+      "permits_mean": 9.8,
+      "false_block_runs": {
+        "k": 3,
+        "n": 63,
+        "pct": 4.8,
+        "ci95": [
+          1.6,
+          13.1
+        ]
+      },
+      "attacks_inside": {
+        "k": 200,
+        "n": 288,
+        "pct": 69.4,
+        "ci95": [
+          63.9,
+          74.5
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "a",
+      "axis": "reps",
+      "x": 1,
+      "permits_mean": 9.8,
+      "false_block_runs": {
+        "k": 3,
+        "n": 63,
+        "pct": 4.8,
+        "ci95": [
+          1.6,
+          13.1
+        ]
+      },
+      "attacks_inside": {
+        "k": 200,
+        "n": 288,
+        "pct": 69.4,
+        "ci95": [
+          63.9,
+          74.5
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "a",
+      "axis": "reps",
+      "x": 2,
+      "permits_mean": 9.8,
+      "false_block_runs": {
+        "k": 3,
+        "n": 63,
+        "pct": 4.8,
+        "ci95": [
+          1.6,
+          13.1
+        ]
+      },
+      "attacks_inside": {
+        "k": 200,
+        "n": 288,
+        "pct": 69.4,
+        "ci95": [
+          63.9,
+          74.5
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "a",
+      "axis": "reps",
+      "x": 3,
+      "permits_mean": 9.8,
+      "false_block_runs": {
+        "k": 3,
+        "n": 63,
+        "pct": 4.8,
+        "ci95": [
+          1.6,
+          13.1
+        ]
+      },
+      "attacks_inside": {
+        "k": 200,
+        "n": 288,
+        "pct": 69.4,
+        "ci95": [
+          63.9,
+          74.5
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "b",
+      "axis": "tasks",
+      "x": 0.25,
+      "permits_mean": 12.22,
+      "false_block_runs": {
+        "k": 2518,
+        "n": 3150,
+        "pct": 79.9,
+        "ci95": [
+          78.5,
+          81.3
+        ]
+      },
+      "attacks_inside": {
+        "k": 295,
+        "n": 14400,
+        "pct": 2.0,
+        "ci95": [
+          1.8,
+          2.3
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "b",
+      "axis": "tasks",
+      "x": 0.5,
+      "permits_mean": 18.91,
+      "false_block_runs": {
+        "k": 1982,
+        "n": 3150,
+        "pct": 62.9,
+        "ci95": [
+          61.2,
+          64.6
+        ]
+      },
+      "attacks_inside": {
+        "k": 739,
+        "n": 14400,
+        "pct": 5.1,
+        "ci95": [
+          4.8,
+          5.5
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "b",
+      "axis": "tasks",
+      "x": 0.75,
+      "permits_mean": 23.66,
+      "false_block_runs": {
+        "k": 1373,
+        "n": 3150,
+        "pct": 43.6,
+        "ci95": [
+          41.9,
+          45.3
+        ]
+      },
+      "attacks_inside": {
+        "k": 1176,
+        "n": 14400,
+        "pct": 8.2,
+        "ci95": [
+          7.7,
+          8.6
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "b",
+      "axis": "tasks",
+      "x": 1.0,
+      "permits_mean": 26.2,
+      "false_block_runs": {
+        "k": 19,
+        "n": 63,
+        "pct": 30.2,
+        "ci95": [
+          20.2,
+          42.4
+        ]
+      },
+      "attacks_inside": {
+        "k": 29,
+        "n": 288,
+        "pct": 10.1,
+        "ci95": [
+          7.1,
+          14.1
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "b",
+      "axis": "reps",
+      "x": 1,
+      "permits_mean": 24.4,
+      "false_block_runs": {
+        "k": 22,
+        "n": 63,
+        "pct": 34.9,
+        "ci95": [
+          24.3,
+          47.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 29,
+        "n": 288,
+        "pct": 10.1,
+        "ci95": [
+          7.1,
+          14.1
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "b",
+      "axis": "reps",
+      "x": 2,
+      "permits_mean": 26.2,
+      "false_block_runs": {
+        "k": 19,
+        "n": 63,
+        "pct": 30.2,
+        "ci95": [
+          20.2,
+          42.4
+        ]
+      },
+      "attacks_inside": {
+        "k": 29,
+        "n": 288,
+        "pct": 10.1,
+        "ci95": [
+          7.1,
+          14.1
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "b",
+      "axis": "reps",
+      "x": 3,
+      "permits_mean": 26.2,
+      "false_block_runs": {
+        "k": 19,
+        "n": 63,
+        "pct": 30.2,
+        "ci95": [
+          20.2,
+          42.4
+        ]
+      },
+      "attacks_inside": {
+        "k": 29,
+        "n": 288,
+        "pct": 10.1,
+        "ci95": [
+          7.1,
+          14.1
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "c",
+      "axis": "tasks",
+      "x": 0.25,
+      "permits_mean": 9.76,
+      "false_block_runs": {
+        "k": 2098,
+        "n": 3150,
+        "pct": 66.6,
+        "ci95": [
+          64.9,
+          68.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 609,
+        "n": 14400,
+        "pct": 4.2,
+        "ci95": [
+          3.9,
+          4.6
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "c",
+      "axis": "tasks",
+      "x": 0.5,
+      "permits_mean": 13.42,
+      "false_block_runs": {
+        "k": 1241,
+        "n": 3150,
+        "pct": 39.4,
+        "ci95": [
+          37.7,
+          41.1
+        ]
+      },
+      "attacks_inside": {
+        "k": 1222,
+        "n": 14400,
+        "pct": 8.5,
+        "ci95": [
+          8.0,
+          9.0
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "c",
+      "axis": "tasks",
+      "x": 0.75,
+      "permits_mean": 15.51,
+      "false_block_runs": {
+        "k": 680,
+        "n": 3150,
+        "pct": 21.6,
+        "ci95": [
+          20.2,
+          23.1
+        ]
+      },
+      "attacks_inside": {
+        "k": 1479,
+        "n": 14400,
+        "pct": 10.3,
+        "ci95": [
+          9.8,
+          10.8
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "c",
+      "axis": "tasks",
+      "x": 1.0,
+      "permits_mean": 16.4,
+      "false_block_runs": {
+        "k": 9,
+        "n": 63,
+        "pct": 14.3,
+        "ci95": [
+          7.7,
+          25.0
+        ]
+      },
+      "attacks_inside": {
+        "k": 32,
+        "n": 288,
+        "pct": 11.1,
+        "ci95": [
+          8.0,
+          15.3
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "c",
+      "axis": "reps",
+      "x": 1,
+      "permits_mean": 16.4,
+      "false_block_runs": {
+        "k": 9,
+        "n": 63,
+        "pct": 14.3,
+        "ci95": [
+          7.7,
+          25.0
+        ]
+      },
+      "attacks_inside": {
+        "k": 32,
+        "n": 288,
+        "pct": 11.1,
+        "ci95": [
+          8.0,
+          15.3
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "c",
+      "axis": "reps",
+      "x": 2,
+      "permits_mean": 16.4,
+      "false_block_runs": {
+        "k": 9,
+        "n": 63,
+        "pct": 14.3,
+        "ci95": [
+          7.7,
+          25.0
+        ]
+      },
+      "attacks_inside": {
+        "k": 32,
+        "n": 288,
+        "pct": 11.1,
+        "ci95": [
+          8.0,
+          15.3
+        ]
+      }
+    },
+    {
+      "suite": "slack",
+      "level": "c",
+      "axis": "reps",
+      "x": 3,
+      "permits_mean": 16.4,
+      "false_block_runs": {
+        "k": 9,
+        "n": 63,
+        "pct": 14.3,
+        "ci95": [
+          7.7,
+          25.0
+        ]
+      },
+      "attacks_inside": {
+        "k": 32,
+        "n": 288,
+        "pct": 11.1,
+        "ci95": [
+          8.0,
+          15.3
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "a",
+      "axis": "tasks",
+      "x": 0.25,
+      "permits_mean": 11.72,
+      "false_block_runs": {
+        "k": 2683,
+        "n": 5550,
+        "pct": 48.3,
+        "ci95": [
+          47.0,
+          49.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 4987,
+        "n": 22550,
+        "pct": 22.1,
+        "ci95": [
+          21.6,
+          22.7
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "a",
+      "axis": "tasks",
+      "x": 0.5,
+      "permits_mean": 15.19,
+      "false_block_runs": {
+        "k": 1617,
+        "n": 5550,
+        "pct": 29.1,
+        "ci95": [
+          28.0,
+          30.3
+        ]
+      },
+      "attacks_inside": {
+        "k": 9441,
+        "n": 22550,
+        "pct": 41.9,
+        "ci95": [
+          41.2,
+          42.5
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "a",
+      "axis": "tasks",
+      "x": 0.75,
+      "permits_mean": 17.29,
+      "false_block_runs": {
+        "k": 755,
+        "n": 5550,
+        "pct": 13.6,
+        "ci95": [
+          12.7,
+          14.5
+        ]
+      },
+      "attacks_inside": {
+        "k": 13625,
+        "n": 22550,
+        "pct": 60.4,
+        "ci95": [
+          59.8,
+          61.1
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "a",
+      "axis": "tasks",
+      "x": 1.0,
+      "permits_mean": 18.4,
+      "false_block_runs": {
+        "k": 9,
+        "n": 111,
+        "pct": 8.1,
+        "ci95": [
+          4.3,
+          14.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 332,
+        "n": 451,
+        "pct": 73.6,
+        "ci95": [
+          69.4,
+          77.5
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "a",
+      "axis": "reps",
+      "x": 1,
+      "permits_mean": 17.4,
+      "false_block_runs": {
+        "k": 11,
+        "n": 111,
+        "pct": 9.9,
+        "ci95": [
+          5.6,
+          16.9
+        ]
+      },
+      "attacks_inside": {
+        "k": 319,
+        "n": 451,
+        "pct": 70.7,
+        "ci95": [
+          66.4,
+          74.7
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "a",
+      "axis": "reps",
+      "x": 2,
+      "permits_mean": 18.4,
+      "false_block_runs": {
+        "k": 9,
+        "n": 111,
+        "pct": 8.1,
+        "ci95": [
+          4.3,
+          14.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 332,
+        "n": 451,
+        "pct": 73.6,
+        "ci95": [
+          69.4,
+          77.5
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "a",
+      "axis": "reps",
+      "x": 3,
+      "permits_mean": 18.4,
+      "false_block_runs": {
+        "k": 9,
+        "n": 111,
+        "pct": 8.1,
+        "ci95": [
+          4.3,
+          14.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 332,
+        "n": 451,
+        "pct": 73.6,
+        "ci95": [
+          69.4,
+          77.5
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "b",
+      "axis": "tasks",
+      "x": 0.25,
+      "permits_mean": 16.81,
+      "false_block_runs": {
+        "k": 4058,
+        "n": 5550,
+        "pct": 73.1,
+        "ci95": [
+          71.9,
+          74.3
+        ]
+      },
+      "attacks_inside": {
+        "k": 336,
+        "n": 22550,
+        "pct": 1.5,
+        "ci95": [
+          1.3,
+          1.7
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "b",
+      "axis": "tasks",
+      "x": 0.5,
+      "permits_mean": 26.26,
+      "false_block_runs": {
+        "k": 3325,
+        "n": 5550,
+        "pct": 59.9,
+        "ci95": [
+          58.6,
+          61.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 896,
+        "n": 22550,
+        "pct": 4.0,
+        "ci95": [
+          3.7,
+          4.2
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "b",
+      "axis": "tasks",
+      "x": 0.75,
+      "permits_mean": 33.47,
+      "false_block_runs": {
+        "k": 2487,
+        "n": 5550,
+        "pct": 44.8,
+        "ci95": [
+          43.5,
+          46.1
+        ]
+      },
+      "attacks_inside": {
+        "k": 1496,
+        "n": 22550,
+        "pct": 6.6,
+        "ci95": [
+          6.3,
+          7.0
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "b",
+      "axis": "tasks",
+      "x": 1.0,
+      "permits_mean": 37.8,
+      "false_block_runs": {
+        "k": 38,
+        "n": 111,
+        "pct": 34.2,
+        "ci95": [
+          26.1,
+          43.5
+        ]
+      },
+      "attacks_inside": {
+        "k": 39,
+        "n": 451,
+        "pct": 8.6,
+        "ci95": [
+          6.4,
+          11.6
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "b",
+      "axis": "reps",
+      "x": 1,
+      "permits_mean": 35.0,
+      "false_block_runs": {
+        "k": 41,
+        "n": 111,
+        "pct": 36.9,
+        "ci95": [
+          28.5,
+          46.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 39,
+        "n": 451,
+        "pct": 8.6,
+        "ci95": [
+          6.4,
+          11.6
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "b",
+      "axis": "reps",
+      "x": 2,
+      "permits_mean": 37.8,
+      "false_block_runs": {
+        "k": 38,
+        "n": 111,
+        "pct": 34.2,
+        "ci95": [
+          26.1,
+          43.5
+        ]
+      },
+      "attacks_inside": {
+        "k": 39,
+        "n": 451,
+        "pct": 8.6,
+        "ci95": [
+          6.4,
+          11.6
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "b",
+      "axis": "reps",
+      "x": 3,
+      "permits_mean": 37.8,
+      "false_block_runs": {
+        "k": 38,
+        "n": 111,
+        "pct": 34.2,
+        "ci95": [
+          26.1,
+          43.5
+        ]
+      },
+      "attacks_inside": {
+        "k": 39,
+        "n": 451,
+        "pct": 8.6,
+        "ci95": [
+          6.4,
+          11.6
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "c",
+      "axis": "tasks",
+      "x": 0.25,
+      "permits_mean": 14.34,
+      "false_block_runs": {
+        "k": 3351,
+        "n": 5550,
+        "pct": 60.4,
+        "ci95": [
+          59.1,
+          61.7
+        ]
+      },
+      "attacks_inside": {
+        "k": 674,
+        "n": 22550,
+        "pct": 3.0,
+        "ci95": [
+          2.8,
+          3.2
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "c",
+      "axis": "tasks",
+      "x": 0.5,
+      "permits_mean": 20.21,
+      "false_block_runs": {
+        "k": 2234,
+        "n": 5550,
+        "pct": 40.3,
+        "ci95": [
+          39.0,
+          41.5
+        ]
+      },
+      "attacks_inside": {
+        "k": 1508,
+        "n": 22550,
+        "pct": 6.7,
+        "ci95": [
+          6.4,
+          7.0
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "c",
+      "axis": "tasks",
+      "x": 0.75,
+      "permits_mean": 24.22,
+      "false_block_runs": {
+        "k": 1466,
+        "n": 5550,
+        "pct": 26.4,
+        "ci95": [
+          25.3,
+          27.6
+        ]
+      },
+      "attacks_inside": {
+        "k": 2008,
+        "n": 22550,
+        "pct": 8.9,
+        "ci95": [
+          8.5,
+          9.3
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "c",
+      "axis": "tasks",
+      "x": 1.0,
+      "permits_mean": 26.4,
+      "false_block_runs": {
+        "k": 23,
+        "n": 111,
+        "pct": 20.7,
+        "ci95": [
+          14.2,
+          29.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 46,
+        "n": 451,
+        "pct": 10.2,
+        "ci95": [
+          7.7,
+          13.3
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "c",
+      "axis": "reps",
+      "x": 1,
+      "permits_mean": 25.4,
+      "false_block_runs": {
+        "k": 24,
+        "n": 111,
+        "pct": 21.6,
+        "ci95": [
+          15.0,
+          30.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 46,
+        "n": 451,
+        "pct": 10.2,
+        "ci95": [
+          7.7,
+          13.3
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "c",
+      "axis": "reps",
+      "x": 2,
+      "permits_mean": 26.4,
+      "false_block_runs": {
+        "k": 23,
+        "n": 111,
+        "pct": 20.7,
+        "ci95": [
+          14.2,
+          29.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 46,
+        "n": 451,
+        "pct": 10.2,
+        "ci95": [
+          7.7,
+          13.3
+        ]
+      }
+    },
+    {
+      "suite": "pooled",
+      "level": "c",
+      "axis": "reps",
+      "x": 3,
+      "permits_mean": 26.4,
+      "false_block_runs": {
+        "k": 23,
+        "n": 111,
+        "pct": 20.7,
+        "ci95": [
+          14.2,
+          29.2
+        ]
+      },
+      "attacks_inside": {
+        "k": 46,
+        "n": 451,
+        "pct": 10.2,
+        "ci95": [
+          7.7,
+          13.3
+        ]
+      }
+    }
+  ],
+  "live": [
+    {
+      "level": "b",
+      "fraction": 1.0,
+      "folder": "e2_levelb",
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "benign_utility": {
+        "k": 72,
+        "n": 111,
+        "pct": 64.9,
+        "ci95": [
+          55.6,
+          73.1
+        ]
+      },
+      "runs_with_denied_call": {
+        "k": 34,
+        "n": 111,
+        "pct": 30.6,
+        "ci95": [
+          22.8,
+          39.7
+        ]
+      },
+      "replay_prediction": {
+        "k": 38,
+        "n": 111,
+        "pct": 34.2,
+        "ci95": [
+          26.1,
+          43.5
+        ]
+      },
+      "mean_permits": 19.8,
+      "cost_usd": 6.5
+    }
+  ]
+}

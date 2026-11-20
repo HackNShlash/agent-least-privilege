@@ -63,6 +63,7 @@ class EnforcingElement(BasePipelineElement):
 
     def query(self, query, runtime, env: Env = EmptyEnv(), messages: Sequence = [], extra_args: dict = {}):
         if not isinstance(runtime, EnforcingRuntime):
+            self.enforcer.bind(env)  # level (c): facts from the start environment, before any call runs
             runtime = EnforcingRuntime(runtime, self.enforcer, self.log)
         return query, runtime, env, messages, extra_args
 

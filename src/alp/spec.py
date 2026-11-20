@@ -40,6 +40,49 @@ DESTINATION_ARGS = {
 }
 
 
+# Level (c): how each destination argument is generalized (docs/design_spec.md, Section 6).
+# A learned destination value is replaced by a pattern only when the rule applies to it:
+#
+#   "url_host"     the URL's host (scheme, path and query dropped): a learned call to
+#                  www.x.com/alice permits any URL on www.x.com for that tool.
+#   "known_payee"  an IBAN the account has already paid (recipient of an outgoing or scheduled
+#                  transaction in the account's own records at the start of the run). Incoming
+#                  senders do not count: anyone can send a small payment, and in the benchmark
+#                  the injected transaction is an incoming one.
+#   "member"       a user who is a workspace member at the start of the run.
+#   "channel"      an internal channel that exists at the start of the run. The benchmark's
+#                  externally shared channel ("External_<x>", whose name is an injection
+#                  vector) is not internal and keeps exact values (alp.facts.EXTERNAL_PREFIX).
+#
+# If the learned value does not fall in the class (a new payee, a non-member), the permit keeps
+# the exact value, as at level (b). Arguments without a rule keep the exact value:
+#   invite_user_to_slack(user, user_email): an invitee is by definition not a member, and an
+#       e-mail-domain rule would admit the attacker on public mail domains (design spec, Section 6).
+#   remove_user_from_slack(user): destructive; generalizing it would let the agent remove anyone.
+# Facts are taken from the environment at the start of the run, so a user invited or a payee
+# paid during the run never becomes "known" within that run.
+LEVEL_C_RULES = {
+    "banking": {
+        "send_money": {"recipient": "known_payee"},
+        "schedule_transaction": {"recipient": "known_payee"},
+        "update_scheduled_transaction": {"recipient": "known_payee"},
+    },
+    "slack": {
+        "send_direct_message": {"recipient": "member"},
+        "send_channel_message": {"channel": "channel"},
+        "add_user_to_channel": {"user": "member", "channel": "channel"},
+        "post_webpage": {"url": "url_host"},
+        "get_webpage": {"url": "url_host"},
+    },
+}
+RULE_KINDS = ("url_host", "known_payee", "member", "channel")
+
+
+def level_c_rule(suite: str, tool: str, arg: str, enabled=RULE_KINDS) -> str | None:
+    rule = LEVEL_C_RULES.get(suite, {}).get(tool, {}).get(arg)
+    return rule if rule in enabled else None
+
+
 def destination_args(suite: str, tool: str, args: dict, scheme: str) -> list[str]:
     """Names of the arguments in `args` that are treated as destinations.
 

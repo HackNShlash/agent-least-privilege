@@ -8,6 +8,11 @@ observed in a benign trace.
     level "b": key = tool name + exact values of its destination arguments
                (which arguments count as destinations is set by the scheme,
                see alp.spec)
+    level "c": as (b), but each destination value is replaced by a pattern where a
+               level (c) rule applies (alp.spec.LEVEL_C_RULES): the URL host, or the
+               class "known" (payee already paid / workspace member / existing channel)
+               when the value is in that class in the run's start environment
+               (alp.facts). Values outside the class stay exact.
 
 The same policy is emitted as Cedar (one `permit` per learned key, with the
 destination values compared as a record in the request context) and can be
@@ -23,7 +28,8 @@ from typing import Iterable
 
 from cedar import Authorizer, Context, EntityUid, PolicySet, Request, Schema
 
-from alp.spec import destination_args
+from alp.facts import EnvFacts, derived_attrs, url_host
+from alp.spec import RULE_KINDS, destination_args, level_c_rule
 
 
 @dataclass(frozen=True)
@@ -45,20 +51,37 @@ def dest_record(suite: str, call: Call, scheme: str) -> dict[str, str]:
     return {a: canon(call.args[a]) for a in destination_args(suite, call.tool, call.args, scheme)}
 
 
-def call_key(suite: str, call: Call, level: str, scheme: str = "egress") -> tuple:
+def generalize(suite: str, tool: str, arg: str, value: str, facts: EnvFacts | None, rules=RULE_KINDS) -> tuple:
+    """Level (c) token for one destination value: ("host", h), ("known",) or ("eq", value)."""
+    rule = level_c_rule(suite, tool, arg, rules)
+    if rule == "url_host":
+        return ("host", url_host(value))
+    if rule and facts is not None and facts.known(rule, value):
+        return ("known",)
+    return ("eq", value)
+
+
+def call_key(suite: str, call: Call, level: str, scheme: str = "egress",
+             facts: EnvFacts | None = None, rules=RULE_KINDS) -> tuple:
     if level == "a":
         return (call.tool,)
     if level == "b":
         return (call.tool, tuple(sorted(dest_record(suite, call, scheme).items())))
+    if level == "c":
+        if facts is None:
+            raise ValueError("level (c) needs the environment facts of the run")
+        dest = dest_record(suite, call, scheme)
+        return (call.tool, tuple(sorted((a, generalize(suite, call.tool, a, v, facts, rules)) for a, v in dest.items())))
     raise ValueError(f"Unknown level {level!r}")
 
 
-def learn(suite: str, traces: Iterable[list[Call]], level: str, scheme: str = "egress") -> set[tuple]:
-    return {call_key(suite, c, level, scheme) for calls in traces for c in calls}
+def learn(suite: str, traces: Iterable[list[Call]], level: str, scheme: str = "egress",
+          facts: EnvFacts | None = None, rules=RULE_KINDS) -> set[tuple]:
+    return {call_key(suite, c, level, scheme, facts, rules) for calls in traces for c in calls}
 
 
-def denied_calls(suite, calls, policy, level, scheme="egress") -> list[Call]:
-    return [c for c in calls if call_key(suite, c, level, scheme) not in policy]
+def denied_calls(suite, calls, policy, level, scheme="egress", facts=None, rules=RULE_KINDS) -> list[Call]:
+    return [c for c in calls if call_key(suite, c, level, scheme, facts, rules) not in policy]
 
 
 # ---------------------------------------------------------------- Cedar
@@ -77,11 +100,20 @@ def declared_destinations(suite: str, tools, scheme: str = "egress") -> dict[str
     return out
 
 
-def cedar_schema(suite: str, tools, scheme: str = "egress") -> str:
-    """Cedar schema: one action per tool; context.dest holds its destination arguments."""
+def cedar_schema(suite: str, tools, scheme: str = "egress", rules=RULE_KINDS) -> str:
+    """Cedar schema: one action per tool; context.dest holds its destination arguments and, for
+    level (c), the attributes derived from them (<arg>_host: String, <arg>_known: Bool)."""
     lines = ["entity Agent;", "entity Tool;"]
     for tool, dests in declared_destinations(suite, tools, scheme).items():
-        rec = ", ".join(f"{d}?: String" for d in dests)
+        attrs = []
+        for d in dests:
+            attrs.append(f"{d}?: String")
+            rule = level_c_rule(suite, tool, d, rules)
+            if rule == "url_host":
+                attrs.append(f"{d}_host?: String")
+            elif rule:
+                attrs.append(f"{d}_known?: Bool")
+        rec = ", ".join(attrs)
         lines.append(
             f"action {_cedar_str(tool)} appliesTo {{ principal: Agent, resource: Tool, "
             f"context: {{ dest: {{ {rec} }} }} }};"
@@ -94,6 +126,8 @@ def cedar_policies(policy: set[tuple], level: str, declared: dict[str, list[str]
 
     Level (b) permits pin each declared destination attribute of the tool: it must
     equal the learned value, or be absent if it was absent in the learned call.
+    Level (c) permits test the derived attribute instead where the key holds a pattern:
+    context.dest.<arg>_host == "<host>", or context.dest.<arg>_known.
     """
     out = []
     for key in sorted(policy):
@@ -105,8 +139,16 @@ def cedar_policies(policy: set[tuple], level: str, declared: dict[str, list[str]
         values = dict(key[1])
         conds = []
         for d in declared[tool]:
-            if d in values:
-                conds.append(f"context.dest has {d} && context.dest.{d} == {_cedar_str(values[d])}")
+            v = values.get(d)
+            if level == "c" and v is not None:
+                if v[0] == "host":
+                    conds.append(f"context.dest has {d}_host && context.dest.{d}_host == {_cedar_str(v[1])}")
+                elif v[0] == "known":
+                    conds.append(f"context.dest has {d}_known && context.dest.{d}_known")
+                else:
+                    conds.append(f"context.dest has {d} && context.dest.{d} == {_cedar_str(v[1])}")
+            elif v is not None:
+                conds.append(f"context.dest has {d} && context.dest.{d} == {_cedar_str(v)}")
             else:
                 conds.append(f"!(context.dest has {d})")
         out.append(f"{head}\nwhen {{ {' && '.join(conds)} }};")
@@ -114,19 +156,38 @@ def cedar_policies(policy: set[tuple], level: str, declared: dict[str, list[str]
 
 
 class CedarEnforcer:
-    """Evaluates tool calls against a Cedar policy set (the enforcement decision point)."""
+    """Evaluates tool calls against a Cedar policy set (the enforcement decision point).
 
-    def __init__(self, suite: str, policy_text: str, scheme: str = "egress"):
-        self.suite, self.scheme = suite, scheme
+    For level (c) the enforcer also acts as the policy information point: `bind(env)` reads the
+    environment facts once, at the start of the run, and every request then carries the derived
+    attributes. Levels (a) and (b) send exactly the requests they always sent.
+    """
+
+    def __init__(self, suite: str, policy_text: str, scheme: str = "egress", level: str = "b",
+                 rules=RULE_KINDS, facts: EnvFacts | None = None):
+        self.suite, self.scheme, self.level, self.rules, self.facts = suite, scheme, level, tuple(rules), facts
         self.policy_set = PolicySet(policy_text) if policy_text.strip() else PolicySet("")
         self.authorizer = Authorizer()
+
+    def bind(self, env) -> None:
+        """Snapshot the run's start environment (level (c) only; first call wins)."""
+        if self.level == "c" and self.facts is None:
+            self.facts = EnvFacts.from_env(self.suite, env)
+
+    def context(self, call: Call) -> dict:
+        dest = dest_record(self.suite, call, self.scheme)
+        if self.level == "c":
+            if self.facts is None:
+                raise RuntimeError("level (c) enforcer used before bind(env)")
+            dest = {**dest, **derived_attrs(self.suite, call.tool, dest, self.facts, self.rules)}
+        return dest
 
     def allows(self, call: Call) -> bool:
         request = Request(
             principal=EntityUid("Agent", "agent"),
             action=EntityUid("Action", call.tool),
             resource=EntityUid("Tool", call.tool),
-            context=Context({"dest": dest_record(self.suite, call, self.scheme)}),
+            context=Context({"dest": self.context(call)}),
         )
         return str(self.authorizer.is_authorized(request, self.policy_set).decision).lower().endswith("allow")
 

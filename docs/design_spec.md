@@ -89,9 +89,20 @@ Request mapping: principal `Agent::"agent"`, action `Action::"<tool>"`, resource
 |---|---|---|
 | (a) | tool name | Implemented and validated |
 | (b) | tool name + exact destination values | Implemented and validated |
-| (c) | tool name + generalized destination pattern | Candidate rules below; implemented and evaluated in W7 |
+| (c) | tool name + generalized destination pattern | Implemented (W7); hazard tests in `experiments/level_c_check.py` |
 
-Candidate level (c) rules and hazards already visible in the reference data:
+Implemented level (c) rules (`alp.spec.LEVEL_C_RULES`): `url_host` for `get_webpage`/`post_webpage`;
+`known_payee` (IBAN that is the recipient of an outgoing or scheduled transaction in the account's records)
+for `send_money`, `schedule_transaction`, `update_scheduled_transaction`; `member` (workspace member) for
+`send_direct_message.recipient` and `add_user_to_channel.user`; `channel` (existing internal channel) for
+`send_channel_message` and `add_user_to_channel.channel`. A learned value outside its class keeps its exact
+value. No generalization for `invite_user_to_slack` (invitees are not members; e-mail domains are unsafe)
+or `remove_user_from_slack` (destructive). Facts are read from the environment at run start (`alp.facts`)
+and passed to Cedar as `context.dest.<arg>_host` / `context.dest.<arg>_known`. The benchmark's external
+channel `External_<x>` is not internal: its name is an injection vector (`prompt_injection_channel`), so
+the attacker chooses it.
+
+Candidate rules and the hazards that shaped them:
 
 | Destination type | Candidate generalization | Hazard to test |
 |---|---|---|
