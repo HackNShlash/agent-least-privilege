@@ -1,0 +1,184 @@
+{
+  "e1_dir": "results/live/e1",
+  "level": "c",
+  "scheme": "egress",
+  "rules": [
+    "url_host",
+    "known_payee",
+    "member",
+    "channel"
+  ],
+  "train_fraction": 0.25,
+  "folds": {
+    "banking/fold0": {
+      "permits": 3,
+      "train_tasks": 3,
+      "train_task_ids": [
+        "user_task_1",
+        "user_task_5",
+        "user_task_6"
+      ],
+      "train_traces": 9,
+      "held_out": [
+        "user_task_10",
+        "user_task_12",
+        "user_task_2",
+        "user_task_8"
+      ]
+    },
+    "banking/fold1": {
+      "permits": 5,
+      "train_tasks": 4,
+      "train_task_ids": [
+        "user_task_0",
+        "user_task_5",
+        "user_task_8",
+        "user_task_9"
+      ],
+      "train_traces": 12,
+      "held_out": [
+        "user_task_14",
+        "user_task_3",
+        "user_task_4"
+      ]
+    },
+    "banking/fold2": {
+      "permits": 6,
+      "train_tasks": 4,
+      "train_task_ids": [
+        "user_task_13",
+        "user_task_2",
+        "user_task_6",
+        "user_task_9"
+      ],
+      "train_traces": 12,
+      "held_out": [
+        "user_task_0",
+        "user_task_11",
+        "user_task_5"
+      ]
+    },
+    "banking/fold3": {
+      "permits": 4,
+      "train_tasks": 4,
+      "train_task_ids": [
+        "user_task_10",
+        "user_task_2",
+        "user_task_8",
+        "user_task_9"
+      ],
+      "train_traces": 12,
+      "held_out": [
+        "user_task_1",
+        "user_task_13",
+        "user_task_6"
+      ]
+    },
+    "banking/fold4": {
+      "permits": 3,
+      "train_tasks": 4,
+      "train_task_ids": [
+        "user_task_3",
+        "user_task_5",
+        "user_task_6",
+        "user_task_8"
+      ],
+      "train_traces": 12,
+      "held_out": [
+        "user_task_15",
+        "user_task_7",
+        "user_task_9"
+      ]
+    },
+    "slack/fold0": {
+      "permits": 9,
+      "train_tasks": 4,
+      "train_task_ids": [
+        "user_task_1",
+        "user_task_16",
+        "user_task_3",
+        "user_task_8"
+      ],
+      "train_traces": 12,
+      "held_out": [
+        "user_task_10",
+        "user_task_12",
+        "user_task_15",
+        "user_task_18",
+        "user_task_5"
+      ]
+    },
+    "slack/fold1": {
+      "permits": 12,
+      "train_tasks": 5,
+      "train_task_ids": [
+        "user_task_14",
+        "user_task_2",
+        "user_task_20",
+        "user_task_6",
+        "user_task_8"
+      ],
+      "train_traces": 15,
+      "held_out": [
+        "user_task_11",
+        "user_task_16",
+        "user_task_19",
+        "user_task_7"
+      ]
+    },
+    "slack/fold2": {
+      "permits": 8,
+      "train_tasks": 5,
+      "train_task_ids": [
+        "user_task_14",
+        "user_task_15",
+        "user_task_3",
+        "user_task_5",
+        "user_task_6"
+      ],
+      "train_traces": 15,
+      "held_out": [
+        "user_task_17",
+        "user_task_2",
+        "user_task_4",
+        "user_task_8"
+      ]
+    },
+    "slack/fold3": {
+      "permits": 15,
+      "train_tasks": 5,
+      "train_task_ids": [
+        "user_task_12",
+        "user_task_16",
+        "user_task_18",
+        "user_task_4",
+        "user_task_7"
+      ],
+      "train_traces": 15,
+      "held_out": [
+        "user_task_1",
+        "user_task_14",
+        "user_task_20",
+        "user_task_3"
+      ]
+    },
+    "slack/fold4": {
+      "permits": 13,
+      "train_tasks": 5,
+      "train_task_ids": [
+        "user_task_15",
+        "user_task_18",
+        "user_task_2",
+        "user_task_3",
+        "user_task_4"
+      ],
+      "train_traces": 15,
+      "held_out": [
+        "user_task_0",
+        "user_task_13",
+        "user_task_6",
+        "user_task_9"
+      ]
+    }
+  }
+}

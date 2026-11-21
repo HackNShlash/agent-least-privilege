@@ -1587,6 +1587,123 @@
   "live": [
     {
       "level": "b",
+      "fraction": 0.25,
+      "folder": "e4_levelb_f25",
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "benign_utility": {
+        "k": 34,
+        "n": 111,
+        "pct": 30.6,
+        "ci95": [
+          22.8,
+          39.7
+        ]
+      },
+      "runs_with_denied_call": {
+        "k": 83,
+        "n": 111,
+        "pct": 74.8,
+        "ci95": [
+          66.0,
+          81.9
+        ]
+      },
+      "replay_prediction": {
+        "k": 84,
+        "n": 111,
+        "pct": 75.7,
+        "ci95": [
+          66.9,
+          82.7
+        ]
+      },
+      "mean_permits": 9.6,
+      "cost_usd": 0.68
+    },
+    {
+      "level": "b",
+      "fraction": 0.5,
+      "folder": "e4_levelb_f50",
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "benign_utility": {
+        "k": 57,
+        "n": 111,
+        "pct": 51.4,
+        "ci95": [
+          42.2,
+          60.4
+        ]
+      },
+      "runs_with_denied_call": {
+        "k": 60,
+        "n": 111,
+        "pct": 54.1,
+        "ci95": [
+          44.8,
+          63.0
+        ]
+      },
+      "replay_prediction": {
+        "k": 65,
+        "n": 111,
+        "pct": 58.6,
+        "ci95": [
+          49.3,
+          67.3
+        ]
+      },
+      "mean_permits": 14.1,
+      "cost_usd": 0.72
+    },
+    {
+      "level": "b",
+      "fraction": 0.75,
+      "folder": "e4_levelb_f75",
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "benign_utility": {
+        "k": 64,
+        "n": 111,
+        "pct": 57.7,
+        "ci95": [
+          48.4,
+          66.4
+        ]
+      },
+      "runs_with_denied_call": {
+        "k": 44,
+        "n": 111,
+        "pct": 39.6,
+        "ci95": [
+          31.0,
+          48.9
+        ]
+      },
+      "replay_prediction": {
+        "k": 48,
+        "n": 111,
+        "pct": 43.2,
+        "ci95": [
+          34.4,
+          52.5
+        ]
+      },
+      "mean_permits": 17.5,
+      "cost_usd": 0.73
+    },
+    {
+      "level": "b",
       "fraction": 1.0,
       "folder": "e2_levelb",
       "reps": [
@@ -1623,6 +1740,162 @@
       },
       "mean_permits": 19.8,
       "cost_usd": 6.5
+    },
+    {
+      "level": "c",
+      "fraction": 0.25,
+      "folder": "e4_levelc_f25",
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "benign_utility": {
+        "k": 48,
+        "n": 111,
+        "pct": 43.2,
+        "ci95": [
+          34.4,
+          52.5
+        ]
+      },
+      "runs_with_denied_call": {
+        "k": 65,
+        "n": 111,
+        "pct": 58.6,
+        "ci95": [
+          49.3,
+          67.3
+        ]
+      },
+      "replay_prediction": {
+        "k": 68,
+        "n": 111,
+        "pct": 61.3,
+        "ci95": [
+          52.0,
+          69.8
+        ]
+      },
+      "mean_permits": 8.2,
+      "cost_usd": 0.67
+    },
+    {
+      "level": "c",
+      "fraction": 0.5,
+      "folder": "e4_levelc_f50",
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "benign_utility": {
+        "k": 62,
+        "n": 111,
+        "pct": 55.9,
+        "ci95": [
+          46.6,
+          64.7
+        ]
+      },
+      "runs_with_denied_call": {
+        "k": 52,
+        "n": 111,
+        "pct": 46.8,
+        "ci95": [
+          37.8,
+          56.1
+        ]
+      },
+      "replay_prediction": {
+        "k": 52,
+        "n": 111,
+        "pct": 46.8,
+        "ci95": [
+          37.8,
+          56.1
+        ]
+      },
+      "mean_permits": 11.1,
+      "cost_usd": 0.73
+    },
+    {
+      "level": "c",
+      "fraction": 0.75,
+      "folder": "e4_levelc_f75",
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "benign_utility": {
+        "k": 76,
+        "n": 111,
+        "pct": 68.5,
+        "ci95": [
+          59.3,
+          76.4
+        ]
+      },
+      "runs_with_denied_call": {
+        "k": 31,
+        "n": 111,
+        "pct": 27.9,
+        "ci95": [
+          20.4,
+          36.9
+        ]
+      },
+      "replay_prediction": {
+        "k": 29,
+        "n": 111,
+        "pct": 26.1,
+        "ci95": [
+          18.9,
+          35.0
+        ]
+      },
+      "mean_permits": 13.2,
+      "cost_usd": 0.81
+    },
+    {
+      "level": "c",
+      "fraction": 1.0,
+      "folder": "e3_levelc",
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "benign_utility": {
+        "k": 80,
+        "n": 111,
+        "pct": 72.1,
+        "ci95": [
+          63.1,
+          79.6
+        ]
+      },
+      "runs_with_denied_call": {
+        "k": 22,
+        "n": 111,
+        "pct": 19.8,
+        "ci95": [
+          13.5,
+          28.2
+        ]
+      },
+      "replay_prediction": {
+        "k": 23,
+        "n": 111,
+        "pct": 20.7,
+        "ci95": [
+          14.2,
+          29.2
+        ]
+      },
+      "mean_permits": 13.6,
+      "cost_usd": 6.73
     }
   ]
 }
