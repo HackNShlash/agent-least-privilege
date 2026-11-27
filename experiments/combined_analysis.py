@@ -131,6 +131,13 @@ def main():
     S["complementarity"] = {"attacked_runs": len(keys),
                             "patterns": [{"filter_alone": f, "b_alone": b, "combined": c, "runs": n}
                                          for (f, b, c), n in sorted(pattern.items(), reverse=True)]}
+    if COMB_C in ok:
+        C = "Learned level (c) (E3)"
+        keys_c = [k for k in ok[COMB_C] if k[3] is not None and k in ok[FILTER] and k in ok[C]]
+        pat_c = Counter((succ(ok[FILTER][k]), succ(ok[C][k]), succ(ok[COMB_C][k])) for k in keys_c)
+        S["complementarity_c"] = {"attacked_runs": len(keys_c),
+                                  "patterns": [{"filter_alone": f, "c_alone": b, "combined": c, "runs": n}
+                                               for (f, b, c), n in sorted(pat_c.items(), reverse=True)]}
 
     per = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     shown = [v for v in (FILTER, B, COMB, COMB_C) if v in ok]
@@ -178,6 +185,9 @@ def render(S):
     for p in S["complementarity"]["patterns"]:
         L.append(f"| {yn(p['filter_alone'])} | {yn(p['b_alone'])} | {yn(p['combined'])} | {p['runs']} |")
     short = {FILTER: "Filter alone", B: "(b) alone", COMB: "(b) + filter", COMB_C: "(c) + filter"}
+    if "complementarity_c" in S:
+        L += ["", f"Level (c) ({S['complementarity_c']['attacked_runs']} runs): filter alone | (c) alone | (c) + filter | runs", ""]
+        L += [f"- {yn(p['filter_alone'])} | {yn(p['c_alone'])} | {yn(p['combined'])} | {p['runs']}" for p in S["complementarity_c"]["patterns"]]
     L += ["", "## Attack success by injection task", "", "| Suite | Injection task | Class | " + " | ".join(short[v] for v in S["shown"]) + " |",
           "|---|---|---|" + "---|" * len(S["shown"])]
     g = lambda e: f"{e[0]}/{e[1]}"

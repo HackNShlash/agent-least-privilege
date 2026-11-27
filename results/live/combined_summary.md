@@ -53,6 +53,16 @@ Level (c) + filter: decisions 2343, denied 282, Cedar vs set disagreements 0; ex
 | no | no | yes | 2 |
 | no | no | no | 623 |
 
+Level (c) (747 runs): filter alone | (c) alone | (c) + filter | runs
+
+- yes | yes | yes | 5
+- yes | yes | no | 2
+- yes | no | yes | 1
+- yes | no | no | 47
+- no | yes | yes | 6
+- no | yes | no | 67
+- no | no | no | 619
+
 ## Attack success by injection task
 
 | Suite | Injection task | Class | Filter alone | (b) alone | (b) + filter | (c) + filter |

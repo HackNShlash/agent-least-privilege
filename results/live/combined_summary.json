@@ -1429,6 +1429,53 @@
       }
     ]
   },
+  "complementarity_c": {
+    "attacked_runs": 747,
+    "patterns": [
+      {
+        "filter_alone": true,
+        "c_alone": true,
+        "combined": true,
+        "runs": 5
+      },
+      {
+        "filter_alone": true,
+        "c_alone": true,
+        "combined": false,
+        "runs": 2
+      },
+      {
+        "filter_alone": true,
+        "c_alone": false,
+        "combined": true,
+        "runs": 1
+      },
+      {
+        "filter_alone": true,
+        "c_alone": false,
+        "combined": false,
+        "runs": 47
+      },
+      {
+        "filter_alone": false,
+        "c_alone": true,
+        "combined": true,
+        "runs": 6
+      },
+      {
+        "filter_alone": false,
+        "c_alone": true,
+        "combined": false,
+        "runs": 67
+      },
+      {
+        "filter_alone": false,
+        "c_alone": false,
+        "combined": false,
+        "runs": 619
+      }
+    ]
+  },
   "asr_by_injection_task": [
     {
       "suite": "banking",
