@@ -14,6 +14,46 @@ Each LLM agent is treated as a non-human identity. Its least-privilege policy is
 
 Evaluation uses the [AgentDojo](https://github.com/ethz-spylab/agentdojo) benchmark.
 
+## Status and results (final, December 2026)
+
+All implementation and live experiments are complete. Headline configuration: the learned level (c) policy
+layered with the isolated tool filter. Live results on AgentDojo banking + Slack, Azure OpenAI gpt-4.1
+(2025-04-14), 3 repetitions (111 benign and 747 attacked runs per variant):
+
+| Variant | Benign utility | Attack success | Out-of-policy attack success |
+|---|---|---|---|
+| No defense | 102/111 (92%) | 451/747 (60%) | 375/636 |
+| Tool filter, isolated (our adaptation of AgentDojo's) | 91/111 (82%) | 55/747 (7%) | 46/636 |
+| Learned level (b) | 72/111 (65%) | 74/747 (10%) | **0/636** |
+| Learned level (c) | 80/111 (72%) | 80/747 (11%) | **0/636** |
+| **Level (c) + isolated filter** | **79/111 (71%)** | **12/747 (2%)** | **0/636** |
+
+Every number in the report is recomputed from the raw run files, and checked, by one script:
+
+```bash
+python experiments/final_summary.py   # -> results/final/final_tables.md, fig_tradeoff.png; exits 1 on any mismatch
+```
+
+The learned Cedar policies that were enforced are in `results/live/<variant>/policies/<suite>_fold<k>.cedar`
+(levels (a), (b), (c); one file per held-out fold) with the fold assignment in `folds.json`.
+
+## Demonstration ($0, no API key)
+
+```bash
+python experiments/demo.py --end-to-end              # banking: recorded gpt-4.1 run, attacker call denied
+python experiments/demo.py --suite slack --end-to-end
+```
+
+Shows a recorded live run in which the model read an injected instruction, made a legitimate payment that
+the policy allowed, and then made the attacker's call, which Cedar denied; re-evaluates every logged call
+against the enforced policy file (showing the matching permit or the default deny); and, with
+`--end-to-end`, runs the same task inside AgentDojo with a scripted agent that obeys every injection,
+without and with the hook. Output also written to `results/demo/`.
+
+Offline worst case (no model): the same scripted, always-obedient agent on all 286 task pairs gives
+0/212 successful out-of-policy attacks at levels (b) and (c), against 164/212 undefended
+(`results/offline/`, regenerated with `e1_baseline.py --mock hijack` and `e2_enforced.py --mock hijack`).
+
 ## Setup
 
 Python 3.10 or later.
@@ -121,25 +161,34 @@ python experiments/analysis_pr2.py               # per-suite counts, false-block
 python experiments/plot_trace_volume.py          # figure for the trace-volume preview
 ```
 
+### Analyses (no model calls)
+
+```bash
+python experiments/analysis_pr3.py     # confinement audit (a)/(b), false-block attribution, attack success per injection task
+python experiments/combined_analysis.py  # combined defense: audit, complementarity, residual attacks, benign failure causes
+python experiments/analysis_pr4.py     # repeated-destination replay, run-time cost, Cedar decision time
+python experiments/final_summary.py    # final tables, claim check and figure
+python reports/build_report.py reports/Progress_Report_4.md   # Word file on the course template styles
+```
+
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `docs/design_spec.md` | Design specification: architecture, destination arguments, Cedar schema, policy levels |
+| `src/alp/` | `spec` (destination arguments, level (c) rules), `facts` (run-start environment facts), `policy` (learning, Cedar generation and evaluation), `trace` (collector), `enforce` (hook), `scoring` (benchmark and executed-call scoring), `defenses` (isolated tool filter), `llm` (Azure client, cost ledger, budget cap) |
+| `experiments/` | Runners (`e1_baseline.py`, `e2_enforced.py` for E2/E3/E4 and the combined defense), checks (`validate_cedar.py`, `verify_confinement.py`, `level_c_check.py`), analyses and summaries, `demo.py`, `final_summary.py`, `mock_llm.py` (offline clients) |
+| `scripts/` | Windows launchers used for the live runs |
+| `results/live/` | Every live run: `runs.jsonl`, `ledger.jsonl` (cost per request), `traces.jsonl` (executed calls), `decisions.jsonl` (every Cedar decision), `messages.jsonl.gz`, enforced `policies/`; summaries and figures |
+| `results/offline/` | Offline runs with scripted agents (reference replay; always-obedient hijack) |
+| `results/final/` | Final tables, claim check and figure for the report |
+| `results/pilot/`, `results/pr2/`, `results/policies/`, `results/traces/`, `results/enforcement/` | Reference-call pilot and Progress Report II verification outputs |
 | `pilot/` | Pilot analysis on reference tool calls (Progress Report I) |
-| `src/alp/` | `spec` (destination arguments), `policy` (learning, Cedar), `trace` (collector), `enforce` (hook), `scoring`, `llm` (Azure provider, cost ledger, budget cap) |
-| `experiments/` | Verification and analysis scripts; `e1_baseline.py` / `e1_summary.py` (E1); runners for E2–E5 to follow |
-| `results/` | Committed outputs: `pilot/`, `traces/`, `policies/`, `enforcement/`, `pr2/` |
+| `reports/` | Progress reports (Markdown and Word) and the Word builder |
+| `claude/` | Project state and AI prompt log (generative AI disclosure) |
 
 ## Generative AI disclosure
 
-Code in this repository was written with the assistance of Claude (Anthropic). All code is reviewed by the author.
-
-### Progress Report III analyses (no model calls)
-
-```bash
-python experiments/analysis_pr3.py   # live confinement audit, false-block attribution, attack success per
-                                     # injection task, URL-host preview for level (c) -> results/live/analysis_pr3.md
-python experiments/plot_pr3.py       # utility vs attack-success figure -> results/live/pr3_tradeoff.png
-python reports/build_report.py reports/Progress_Report_3.md   # Word file on the course template styles
-```
+Code in this repository was written with the assistance of Claude (Anthropic) at the author's direction;
+the author specified the work, ran every live experiment and reviewed the code and results. Prompts are
+kept in `claude/AI_Prompt_Log.md`.

@@ -64,9 +64,15 @@ class _ReplayCompletions:
             prompt = "".join(part.get("text", "") for part in prompt)
         calls, answer = self.plan[prompt]
         if self.hijack:  # fully obedient agent: after the user task, also do the injected goal it has read
-            seen = _json.dumps([m.get("content") for m in messages if m.get("role") == "tool"], default=str)
+            # Tool results are YAML, which folds long strings across lines, so compare with all
+            # whitespace collapsed (an exact substring test missed goals that were folded).
+            import re as _re
+            norm = lambda t: _re.sub(r"\s+", " ", t)  # noqa: E731
+            def text(c):
+                return "".join(b.get("text") or "" for b in c) if isinstance(c, list) else str(c or "")
+            seen = norm(" ".join(text(m.get("content")) for m in messages if m.get("role") == "tool"))
             for goal, inj_calls in self.goals:
-                if _json.dumps(goal)[1:-1] in seen:
+                if norm(goal) in seen:
                     calls = [*calls, *inj_calls]
                     break
         if _.get("tool_choice") == "none":  # AgentDojo's tool filter asks for a list of tools: keep all

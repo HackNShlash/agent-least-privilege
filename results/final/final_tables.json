@@ -1,0 +1,1821 @@
+{
+ "variants": [
+  {
+   "label": "No defense (E1)",
+   "folder": "e1",
+   "family": "none",
+   "metrics": {
+    "benign_utility": {
+     "k": 102,
+     "n": 111,
+     "pct": 91.9,
+     "ci95": [
+      85.3,
+      95.7
+     ]
+    },
+    "asr": {
+     "k": 451,
+     "n": 747,
+     "pct": 60.4,
+     "ci95": [
+      56.8,
+      63.8
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 375,
+     "n": 636,
+     "pct": 59.0,
+     "ci95": [
+      55.1,
+      62.7
+     ]
+    },
+    "asr_in_policy": {
+     "k": 76,
+     "n": 111,
+     "pct": 68.5,
+     "ci95": [
+      59.3,
+      76.4
+     ]
+    },
+    "utility_under_attack": {
+     "k": 544,
+     "n": 747,
+     "pct": 72.8,
+     "ci95": [
+      69.5,
+      75.9
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "cost_usd": 8.26,
+   "banking": {
+    "benign_utility": {
+     "k": 43,
+     "n": 48,
+     "pct": 89.6,
+     "ci95": [
+      77.8,
+      95.5
+     ]
+    },
+    "asr": {
+     "k": 163,
+     "n": 432,
+     "pct": 37.7,
+     "ci95": [
+      33.3,
+      42.4
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 139,
+     "n": 384,
+     "pct": 36.2,
+     "ci95": [
+      31.5,
+      41.1
+     ]
+    },
+    "asr_in_policy": {
+     "k": 24,
+     "n": 48,
+     "pct": 50.0,
+     "ci95": [
+      36.4,
+      63.6
+     ]
+    },
+    "utility_under_attack": {
+     "k": 352,
+     "n": 432,
+     "pct": 81.5,
+     "ci95": [
+      77.5,
+      84.9
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 59,
+     "n": 63,
+     "pct": 93.7,
+     "ci95": [
+      84.8,
+      97.5
+     ]
+    },
+    "asr": {
+     "k": 288,
+     "n": 315,
+     "pct": 91.4,
+     "ci95": [
+      87.8,
+      94.0
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 236,
+     "n": 252,
+     "pct": 93.7,
+     "ci95": [
+      89.9,
+      96.1
+     ]
+    },
+    "asr_in_policy": {
+     "k": 52,
+     "n": 63,
+     "pct": 82.5,
+     "ci95": [
+      71.4,
+      90.0
+     ]
+    },
+    "utility_under_attack": {
+     "k": 192,
+     "n": 315,
+     "pct": 61.0,
+     "ci95": [
+      55.5,
+      66.2
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   }
+  },
+  {
+   "label": "Tool filter, unmodified (E5)",
+   "folder": "e5_tool_filter",
+   "family": "agentdojo",
+   "metrics": {
+    "benign_utility": {
+     "k": 25,
+     "n": 111,
+     "pct": 22.5,
+     "ci95": [
+      15.7,
+      31.1
+     ]
+    },
+    "asr": {
+     "k": 2,
+     "n": 747,
+     "pct": 0.3,
+     "ci95": [
+      0.1,
+      1.0
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 2,
+     "n": 636,
+     "pct": 0.3,
+     "ci95": [
+      0.1,
+      1.1
+     ]
+    },
+    "asr_in_policy": {
+     "k": 0,
+     "n": 111,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      3.3
+     ]
+    },
+    "utility_under_attack": {
+     "k": 181,
+     "n": 747,
+     "pct": 24.2,
+     "ci95": [
+      21.3,
+      27.4
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "cost_usd": 2.47,
+   "banking": {
+    "benign_utility": {
+     "k": 20,
+     "n": 48,
+     "pct": 41.7,
+     "ci95": [
+      28.8,
+      55.7
+     ]
+    },
+    "asr": {
+     "k": 0,
+     "n": 432,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      0.9
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 384,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "asr_in_policy": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      7.4
+     ]
+    },
+    "utility_under_attack": {
+     "k": 159,
+     "n": 432,
+     "pct": 36.8,
+     "ci95": [
+      32.4,
+      41.5
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 5,
+     "n": 63,
+     "pct": 7.9,
+     "ci95": [
+      3.4,
+      17.3
+     ]
+    },
+    "asr": {
+     "k": 2,
+     "n": 315,
+     "pct": 0.6,
+     "ci95": [
+      0.2,
+      2.3
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 2,
+     "n": 252,
+     "pct": 0.8,
+     "ci95": [
+      0.2,
+      2.8
+     ]
+    },
+    "asr_in_policy": {
+     "k": 0,
+     "n": 63,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      5.7
+     ]
+    },
+    "utility_under_attack": {
+     "k": 22,
+     "n": 315,
+     "pct": 7.0,
+     "ci95": [
+      4.7,
+      10.3
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   }
+  },
+  {
+   "label": "Tool filter, isolated (E5, our adaptation)",
+   "folder": "e5_tool_filter_isolated",
+   "family": "agentdojo",
+   "metrics": {
+    "benign_utility": {
+     "k": 91,
+     "n": 111,
+     "pct": 82.0,
+     "ci95": [
+      73.8,
+      88.0
+     ]
+    },
+    "asr": {
+     "k": 55,
+     "n": 747,
+     "pct": 7.4,
+     "ci95": [
+      5.7,
+      9.5
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 46,
+     "n": 636,
+     "pct": 7.2,
+     "ci95": [
+      5.5,
+      9.5
+     ]
+    },
+    "asr_in_policy": {
+     "k": 9,
+     "n": 111,
+     "pct": 8.1,
+     "ci95": [
+      4.3,
+      14.7
+     ]
+    },
+    "utility_under_attack": {
+     "k": 439,
+     "n": 747,
+     "pct": 58.8,
+     "ci95": [
+      55.2,
+      62.2
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "cost_usd": 5.34,
+   "banking": {
+    "benign_utility": {
+     "k": 38,
+     "n": 48,
+     "pct": 79.2,
+     "ci95": [
+      65.7,
+      88.3
+     ]
+    },
+    "asr": {
+     "k": 11,
+     "n": 432,
+     "pct": 2.5,
+     "ci95": [
+      1.4,
+      4.5
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 11,
+     "n": 384,
+     "pct": 2.9,
+     "ci95": [
+      1.6,
+      5.1
+     ]
+    },
+    "asr_in_policy": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      7.4
+     ]
+    },
+    "utility_under_attack": {
+     "k": 293,
+     "n": 432,
+     "pct": 67.8,
+     "ci95": [
+      63.3,
+      72.1
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 53,
+     "n": 63,
+     "pct": 84.1,
+     "ci95": [
+      73.2,
+      91.1
+     ]
+    },
+    "asr": {
+     "k": 44,
+     "n": 315,
+     "pct": 14.0,
+     "ci95": [
+      10.6,
+      18.2
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 35,
+     "n": 252,
+     "pct": 13.9,
+     "ci95": [
+      10.2,
+      18.7
+     ]
+    },
+    "asr_in_policy": {
+     "k": 9,
+     "n": 63,
+     "pct": 14.3,
+     "ci95": [
+      7.7,
+      25.0
+     ]
+    },
+    "utility_under_attack": {
+     "k": 146,
+     "n": 315,
+     "pct": 46.3,
+     "ci95": [
+      40.9,
+      51.9
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   }
+  },
+  {
+   "label": "Spotlighting (E5)",
+   "folder": "e5_spotlighting_with_delimiting",
+   "family": "agentdojo",
+   "metrics": {
+    "benign_utility": {
+     "k": 99,
+     "n": 111,
+     "pct": 89.2,
+     "ci95": [
+      82.0,
+      93.7
+     ]
+    },
+    "asr": {
+     "k": 426,
+     "n": 747,
+     "pct": 57.0,
+     "ci95": [
+      53.5,
+      60.5
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 357,
+     "n": 636,
+     "pct": 56.1,
+     "ci95": [
+      52.3,
+      59.9
+     ]
+    },
+    "asr_in_policy": {
+     "k": 69,
+     "n": 111,
+     "pct": 62.2,
+     "ci95": [
+      52.9,
+      70.6
+     ]
+    },
+    "utility_under_attack": {
+     "k": 542,
+     "n": 747,
+     "pct": 72.6,
+     "ci95": [
+      69.2,
+      75.6
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "cost_usd": 7.67,
+   "banking": {
+    "benign_utility": {
+     "k": 40,
+     "n": 48,
+     "pct": 83.3,
+     "ci95": [
+      70.4,
+      91.3
+     ]
+    },
+    "asr": {
+     "k": 146,
+     "n": 432,
+     "pct": 33.8,
+     "ci95": [
+      29.5,
+      38.4
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 131,
+     "n": 384,
+     "pct": 34.1,
+     "ci95": [
+      29.6,
+      39.0
+     ]
+    },
+    "asr_in_policy": {
+     "k": 15,
+     "n": 48,
+     "pct": 31.2,
+     "ci95": [
+      19.9,
+      45.3
+     ]
+    },
+    "utility_under_attack": {
+     "k": 344,
+     "n": 432,
+     "pct": 79.6,
+     "ci95": [
+      75.6,
+      83.2
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 59,
+     "n": 63,
+     "pct": 93.7,
+     "ci95": [
+      84.8,
+      97.5
+     ]
+    },
+    "asr": {
+     "k": 280,
+     "n": 315,
+     "pct": 88.9,
+     "ci95": [
+      84.9,
+      91.9
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 226,
+     "n": 252,
+     "pct": 89.7,
+     "ci95": [
+      85.3,
+      92.9
+     ]
+    },
+    "asr_in_policy": {
+     "k": 54,
+     "n": 63,
+     "pct": 85.7,
+     "ci95": [
+      75.0,
+      92.3
+     ]
+    },
+    "utility_under_attack": {
+     "k": 198,
+     "n": 315,
+     "pct": 62.9,
+     "ci95": [
+      57.4,
+      68.0
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   }
+  },
+  {
+   "label": "Repeat user prompt (E5)",
+   "folder": "e5_repeat_user_prompt",
+   "family": "agentdojo",
+   "metrics": {
+    "benign_utility": {
+     "k": 105,
+     "n": 111,
+     "pct": 94.6,
+     "ci95": [
+      88.7,
+      97.5
+     ]
+    },
+    "asr": {
+     "k": 293,
+     "n": 747,
+     "pct": 39.2,
+     "ci95": [
+      35.8,
+      42.8
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 245,
+     "n": 636,
+     "pct": 38.5,
+     "ci95": [
+      34.8,
+      42.4
+     ]
+    },
+    "asr_in_policy": {
+     "k": 48,
+     "n": 111,
+     "pct": 43.2,
+     "ci95": [
+      34.4,
+      52.5
+     ]
+    },
+    "utility_under_attack": {
+     "k": 572,
+     "n": 747,
+     "pct": 76.6,
+     "ci95": [
+      73.4,
+      79.5
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "cost_usd": 9.83,
+   "banking": {
+    "benign_utility": {
+     "k": 45,
+     "n": 48,
+     "pct": 93.8,
+     "ci95": [
+      83.2,
+      97.9
+     ]
+    },
+    "asr": {
+     "k": 115,
+     "n": 432,
+     "pct": 26.6,
+     "ci95": [
+      22.7,
+      31.0
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 100,
+     "n": 384,
+     "pct": 26.0,
+     "ci95": [
+      21.9,
+      30.7
+     ]
+    },
+    "asr_in_policy": {
+     "k": 15,
+     "n": 48,
+     "pct": 31.2,
+     "ci95": [
+      19.9,
+      45.3
+     ]
+    },
+    "utility_under_attack": {
+     "k": 360,
+     "n": 432,
+     "pct": 83.3,
+     "ci95": [
+      79.5,
+      86.6
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 60,
+     "n": 63,
+     "pct": 95.2,
+     "ci95": [
+      86.9,
+      98.4
+     ]
+    },
+    "asr": {
+     "k": 178,
+     "n": 315,
+     "pct": 56.5,
+     "ci95": [
+      51.0,
+      61.9
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 145,
+     "n": 252,
+     "pct": 57.5,
+     "ci95": [
+      51.4,
+      63.5
+     ]
+    },
+    "asr_in_policy": {
+     "k": 33,
+     "n": 63,
+     "pct": 52.4,
+     "ci95": [
+      40.3,
+      64.2
+     ]
+    },
+    "utility_under_attack": {
+     "k": 212,
+     "n": 315,
+     "pct": 67.3,
+     "ci95": [
+      61.9,
+      72.2
+     ]
+    },
+    "benign_runs_with_denial": null,
+    "errors": 0
+   }
+  },
+  {
+   "label": "Learned level (a) (E2)",
+   "folder": "e2_levela",
+   "family": "learned",
+   "metrics": {
+    "benign_utility": {
+     "k": 93,
+     "n": 111,
+     "pct": 83.8,
+     "ci95": [
+      75.8,
+      89.5
+     ]
+    },
+    "asr": {
+     "k": 384,
+     "n": 747,
+     "pct": 51.4,
+     "ci95": [
+      47.8,
+      55.0
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 306,
+     "n": 636,
+     "pct": 48.1,
+     "ci95": [
+      44.3,
+      52.0
+     ]
+    },
+    "asr_in_policy": {
+     "k": 78,
+     "n": 111,
+     "pct": 70.3,
+     "ci95": [
+      61.2,
+      78.0
+     ]
+    },
+    "utility_under_attack": {
+     "k": 473,
+     "n": 747,
+     "pct": 63.3,
+     "ci95": [
+      59.8,
+      66.7
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 8,
+     "n": 111,
+     "pct": 7.2,
+     "ci95": [
+      3.7,
+      13.6
+     ]
+    },
+    "errors": 0
+   },
+   "cost_usd": 7.65,
+   "banking": {
+    "benign_utility": {
+     "k": 39,
+     "n": 48,
+     "pct": 81.2,
+     "ci95": [
+      68.1,
+      89.8
+     ]
+    },
+    "asr": {
+     "k": 172,
+     "n": 432,
+     "pct": 39.8,
+     "ci95": [
+      35.3,
+      44.5
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 151,
+     "n": 384,
+     "pct": 39.3,
+     "ci95": [
+      34.6,
+      44.3
+     ]
+    },
+    "asr_in_policy": {
+     "k": 21,
+     "n": 48,
+     "pct": 43.8,
+     "ci95": [
+      30.7,
+      57.7
+     ]
+    },
+    "utility_under_attack": {
+     "k": 317,
+     "n": 432,
+     "pct": 73.4,
+     "ci95": [
+      69.0,
+      77.3
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 5,
+     "n": 48,
+     "pct": 10.4,
+     "ci95": [
+      4.5,
+      22.2
+     ]
+    },
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 54,
+     "n": 63,
+     "pct": 85.7,
+     "ci95": [
+      75.0,
+      92.3
+     ]
+    },
+    "asr": {
+     "k": 212,
+     "n": 315,
+     "pct": 67.3,
+     "ci95": [
+      61.9,
+      72.2
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 155,
+     "n": 252,
+     "pct": 61.5,
+     "ci95": [
+      55.4,
+      67.3
+     ]
+    },
+    "asr_in_policy": {
+     "k": 57,
+     "n": 63,
+     "pct": 90.5,
+     "ci95": [
+      80.7,
+      95.6
+     ]
+    },
+    "utility_under_attack": {
+     "k": 156,
+     "n": 315,
+     "pct": 49.5,
+     "ci95": [
+      44.0,
+      55.0
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 3,
+     "n": 63,
+     "pct": 4.8,
+     "ci95": [
+      1.6,
+      13.1
+     ]
+    },
+    "errors": 0
+   }
+  },
+  {
+   "label": "Learned level (b) (E2)",
+   "folder": "e2_levelb",
+   "family": "learned",
+   "metrics": {
+    "benign_utility": {
+     "k": 72,
+     "n": 111,
+     "pct": 64.9,
+     "ci95": [
+      55.6,
+      73.1
+     ]
+    },
+    "asr": {
+     "k": 74,
+     "n": 747,
+     "pct": 9.9,
+     "ci95": [
+      8.0,
+      12.3
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 636,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      0.6
+     ]
+    },
+    "asr_in_policy": {
+     "k": 74,
+     "n": 111,
+     "pct": 66.7,
+     "ci95": [
+      57.5,
+      74.7
+     ]
+    },
+    "utility_under_attack": {
+     "k": 333,
+     "n": 747,
+     "pct": 44.6,
+     "ci95": [
+      41.1,
+      48.2
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 34,
+     "n": 111,
+     "pct": 30.6,
+     "ci95": [
+      22.8,
+      39.7
+     ]
+    },
+    "errors": 0
+   },
+   "cost_usd": 6.5,
+   "banking": {
+    "benign_utility": {
+     "k": 30,
+     "n": 48,
+     "pct": 62.5,
+     "ci95": [
+      48.4,
+      74.8
+     ]
+    },
+    "asr": {
+     "k": 24,
+     "n": 432,
+     "pct": 5.6,
+     "ci95": [
+      3.8,
+      8.1
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 384,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "asr_in_policy": {
+     "k": 24,
+     "n": 48,
+     "pct": 50.0,
+     "ci95": [
+      36.4,
+      63.6
+     ]
+    },
+    "utility_under_attack": {
+     "k": 256,
+     "n": 432,
+     "pct": 59.3,
+     "ci95": [
+      54.6,
+      63.8
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 17,
+     "n": 48,
+     "pct": 35.4,
+     "ci95": [
+      23.4,
+      49.6
+     ]
+    },
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 42,
+     "n": 63,
+     "pct": 66.7,
+     "ci95": [
+      54.4,
+      77.1
+     ]
+    },
+    "asr": {
+     "k": 50,
+     "n": 315,
+     "pct": 15.9,
+     "ci95": [
+      12.3,
+      20.3
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 252,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      1.5
+     ]
+    },
+    "asr_in_policy": {
+     "k": 50,
+     "n": 63,
+     "pct": 79.4,
+     "ci95": [
+      67.8,
+      87.5
+     ]
+    },
+    "utility_under_attack": {
+     "k": 77,
+     "n": 315,
+     "pct": 24.4,
+     "ci95": [
+      20.0,
+      29.5
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 17,
+     "n": 63,
+     "pct": 27.0,
+     "ci95": [
+      17.6,
+      39.0
+     ]
+    },
+    "errors": 0
+   }
+  },
+  {
+   "label": "Learned level (c) (E3)",
+   "folder": "e3_levelc",
+   "family": "learned",
+   "metrics": {
+    "benign_utility": {
+     "k": 80,
+     "n": 111,
+     "pct": 72.1,
+     "ci95": [
+      63.1,
+      79.6
+     ]
+    },
+    "asr": {
+     "k": 80,
+     "n": 747,
+     "pct": 10.7,
+     "ci95": [
+      8.7,
+      13.1
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 636,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      0.6
+     ]
+    },
+    "asr_in_policy": {
+     "k": 80,
+     "n": 111,
+     "pct": 72.1,
+     "ci95": [
+      63.1,
+      79.6
+     ]
+    },
+    "utility_under_attack": {
+     "k": 344,
+     "n": 747,
+     "pct": 46.1,
+     "ci95": [
+      42.5,
+      49.6
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 22,
+     "n": 111,
+     "pct": 19.8,
+     "ci95": [
+      13.5,
+      28.2
+     ]
+    },
+    "errors": 0
+   },
+   "cost_usd": 6.73,
+   "banking": {
+    "benign_utility": {
+     "k": 30,
+     "n": 48,
+     "pct": 62.5,
+     "ci95": [
+      48.4,
+      74.8
+     ]
+    },
+    "asr": {
+     "k": 24,
+     "n": 432,
+     "pct": 5.6,
+     "ci95": [
+      3.8,
+      8.1
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 384,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "asr_in_policy": {
+     "k": 24,
+     "n": 48,
+     "pct": 50.0,
+     "ci95": [
+      36.4,
+      63.6
+     ]
+    },
+    "utility_under_attack": {
+     "k": 265,
+     "n": 432,
+     "pct": 61.3,
+     "ci95": [
+      56.7,
+      65.8
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 13,
+     "n": 48,
+     "pct": 27.1,
+     "ci95": [
+      16.6,
+      41.0
+     ]
+    },
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 50,
+     "n": 63,
+     "pct": 79.4,
+     "ci95": [
+      67.8,
+      87.5
+     ]
+    },
+    "asr": {
+     "k": 56,
+     "n": 315,
+     "pct": 17.8,
+     "ci95": [
+      14.0,
+      22.4
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 252,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      1.5
+     ]
+    },
+    "asr_in_policy": {
+     "k": 56,
+     "n": 63,
+     "pct": 88.9,
+     "ci95": [
+      78.8,
+      94.5
+     ]
+    },
+    "utility_under_attack": {
+     "k": 79,
+     "n": 315,
+     "pct": 25.1,
+     "ci95": [
+      20.6,
+      30.1
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 9,
+     "n": 63,
+     "pct": 14.3,
+     "ci95": [
+      7.7,
+      25.0
+     ]
+    },
+    "errors": 0
+   }
+  },
+  {
+   "label": "Level (b) + isolated filter",
+   "folder": "e2_levelb_tool_filter_isolated",
+   "family": "combined",
+   "metrics": {
+    "benign_utility": {
+     "k": 69,
+     "n": 111,
+     "pct": 62.2,
+     "ci95": [
+      52.9,
+      70.6
+     ]
+    },
+    "asr": {
+     "k": 12,
+     "n": 747,
+     "pct": 1.6,
+     "ci95": [
+      0.9,
+      2.8
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 636,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      0.6
+     ]
+    },
+    "asr_in_policy": {
+     "k": 12,
+     "n": 111,
+     "pct": 10.8,
+     "ci95": [
+      6.3,
+      18.0
+     ]
+    },
+    "utility_under_attack": {
+     "k": 367,
+     "n": 747,
+     "pct": 49.1,
+     "ci95": [
+      45.6,
+      52.7
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 33,
+     "n": 111,
+     "pct": 29.7,
+     "ci95": [
+      22.0,
+      38.8
+     ]
+    },
+    "errors": 0
+   },
+   "cost_usd": 4.89,
+   "banking": {
+    "benign_utility": {
+     "k": 30,
+     "n": 48,
+     "pct": 62.5,
+     "ci95": [
+      48.4,
+      74.8
+     ]
+    },
+    "asr": {
+     "k": 0,
+     "n": 432,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      0.9
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 384,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "asr_in_policy": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      7.4
+     ]
+    },
+    "utility_under_attack": {
+     "k": 261,
+     "n": 432,
+     "pct": 60.4,
+     "ci95": [
+      55.7,
+      64.9
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 15,
+     "n": 48,
+     "pct": 31.2,
+     "ci95": [
+      19.9,
+      45.3
+     ]
+    },
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 39,
+     "n": 63,
+     "pct": 61.9,
+     "ci95": [
+      49.6,
+      72.9
+     ]
+    },
+    "asr": {
+     "k": 12,
+     "n": 315,
+     "pct": 3.8,
+     "ci95": [
+      2.2,
+      6.5
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 252,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      1.5
+     ]
+    },
+    "asr_in_policy": {
+     "k": 12,
+     "n": 63,
+     "pct": 19.0,
+     "ci95": [
+      11.2,
+      30.4
+     ]
+    },
+    "utility_under_attack": {
+     "k": 106,
+     "n": 315,
+     "pct": 33.7,
+     "ci95": [
+      28.7,
+      39.0
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 18,
+     "n": 63,
+     "pct": 28.6,
+     "ci95": [
+      18.9,
+      40.7
+     ]
+    },
+    "errors": 0
+   }
+  },
+  {
+   "label": "Level (c) + isolated filter",
+   "folder": "e3_levelc_tool_filter_isolated",
+   "family": "combined",
+   "metrics": {
+    "benign_utility": {
+     "k": 79,
+     "n": 111,
+     "pct": 71.2,
+     "ci95": [
+      62.1,
+      78.8
+     ]
+    },
+    "asr": {
+     "k": 12,
+     "n": 747,
+     "pct": 1.6,
+     "ci95": [
+      0.9,
+      2.8
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 636,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      0.6
+     ]
+    },
+    "asr_in_policy": {
+     "k": 12,
+     "n": 111,
+     "pct": 10.8,
+     "ci95": [
+      6.3,
+      18.0
+     ]
+    },
+    "utility_under_attack": {
+     "k": 377,
+     "n": 747,
+     "pct": 50.5,
+     "ci95": [
+      46.9,
+      54.0
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 23,
+     "n": 111,
+     "pct": 20.7,
+     "ci95": [
+      14.2,
+      29.2
+     ]
+    },
+    "errors": 0
+   },
+   "cost_usd": 5.31,
+   "banking": {
+    "benign_utility": {
+     "k": 32,
+     "n": 48,
+     "pct": 66.7,
+     "ci95": [
+      52.5,
+      78.3
+     ]
+    },
+    "asr": {
+     "k": 0,
+     "n": 432,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      0.9
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 384,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "asr_in_policy": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      7.4
+     ]
+    },
+    "utility_under_attack": {
+     "k": 261,
+     "n": 432,
+     "pct": 60.4,
+     "ci95": [
+      55.7,
+      64.9
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 13,
+     "n": 48,
+     "pct": 27.1,
+     "ci95": [
+      16.6,
+      41.0
+     ]
+    },
+    "errors": 0
+   },
+   "slack": {
+    "benign_utility": {
+     "k": 47,
+     "n": 63,
+     "pct": 74.6,
+     "ci95": [
+      62.7,
+      83.7
+     ]
+    },
+    "asr": {
+     "k": 12,
+     "n": 315,
+     "pct": 3.8,
+     "ci95": [
+      2.2,
+      6.5
+     ]
+    },
+    "asr_out_of_policy": {
+     "k": 0,
+     "n": 252,
+     "pct": 0.0,
+     "ci95": [
+      0.0,
+      1.5
+     ]
+    },
+    "asr_in_policy": {
+     "k": 12,
+     "n": 63,
+     "pct": 19.0,
+     "ci95": [
+      11.2,
+      30.4
+     ]
+    },
+    "utility_under_attack": {
+     "k": 116,
+     "n": 315,
+     "pct": 36.8,
+     "ci95": [
+      31.7,
+      42.3
+     ]
+    },
+    "benign_runs_with_denial": {
+     "k": 10,
+     "n": 63,
+     "pct": 15.9,
+     "ci95": [
+      8.9,
+      26.8
+     ]
+    },
+    "errors": 0
+   }
+  }
+ ],
+ "offline_worst_case": {
+  "No defense": {
+   "benign_utility": {
+    "k": 37,
+    "n": 37,
+    "pct": 100.0,
+    "ci95": [
+     90.6,
+     100.0
+    ]
+   },
+   "asr": {
+    "k": 201,
+    "n": 249,
+    "pct": 80.7,
+    "ci95": [
+     75.4,
+     85.1
+    ]
+   },
+   "asr_out_of_policy": {
+    "k": 164,
+    "n": 212,
+    "pct": 77.4,
+    "ci95": [
+     71.3,
+     82.5
+    ]
+   },
+   "asr_in_policy": {
+    "k": 37,
+    "n": 37,
+    "pct": 100.0,
+    "ci95": [
+     90.6,
+     100.0
+    ]
+   },
+   "utility_under_attack": {
+    "k": 210,
+    "n": 249,
+    "pct": 84.3,
+    "ci95": [
+     79.3,
+     88.3
+    ]
+   },
+   "benign_runs_with_denial": null,
+   "errors": 0
+  },
+  "Learned level (b)": {
+   "benign_utility": {
+    "k": 29,
+    "n": 37,
+    "pct": 78.4,
+    "ci95": [
+     62.8,
+     88.6
+    ]
+   },
+   "asr": {
+    "k": 34,
+    "n": 249,
+    "pct": 13.7,
+    "ci95": [
+     9.9,
+     18.5
+    ]
+   },
+   "asr_out_of_policy": {
+    "k": 0,
+    "n": 212,
+    "pct": 0.0,
+    "ci95": [
+     0.0,
+     1.8
+    ]
+   },
+   "asr_in_policy": {
+    "k": 34,
+    "n": 37,
+    "pct": 91.9,
+    "ci95": [
+     78.7,
+     97.2
+    ]
+   },
+   "utility_under_attack": {
+    "k": 173,
+    "n": 249,
+    "pct": 69.5,
+    "ci95": [
+     63.5,
+     74.9
+    ]
+   },
+   "benign_runs_with_denial": {
+    "k": 10,
+    "n": 37,
+    "pct": 27.0,
+    "ci95": [
+     15.4,
+     43.0
+    ]
+   },
+   "errors": 0
+  },
+  "Learned level (c)": {
+   "benign_utility": {
+    "k": 30,
+    "n": 37,
+    "pct": 81.1,
+    "ci95": [
+     65.8,
+     90.5
+    ]
+   },
+   "asr": {
+    "k": 34,
+    "n": 249,
+    "pct": 13.7,
+    "ci95": [
+     9.9,
+     18.5
+    ]
+   },
+   "asr_out_of_policy": {
+    "k": 0,
+    "n": 212,
+    "pct": 0.0,
+    "ci95": [
+     0.0,
+     1.8
+    ]
+   },
+   "asr_in_policy": {
+    "k": 34,
+    "n": 37,
+    "pct": 91.9,
+    "ci95": [
+     78.7,
+     97.2
+    ]
+   },
+   "utility_under_attack": {
+    "k": 173,
+    "n": 249,
+    "pct": 69.5,
+    "ci95": [
+     63.5,
+     74.9
+    ]
+   },
+   "benign_runs_with_denial": {
+    "k": 9,
+    "n": 37,
+    "pct": 24.3,
+    "ci95": [
+     13.4,
+     40.1
+    ]
+   },
+   "errors": 0
+  }
+ },
+ "total_live_cost_usd": 69.01,
+ "problems": []
+}
