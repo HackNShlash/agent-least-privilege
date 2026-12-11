@@ -168,7 +168,6 @@ python experiments/analysis_pr3.py     # confinement audit (a)/(b), false-block 
 python experiments/combined_analysis.py  # combined defense: audit, complementarity, residual attacks, benign failure causes
 python experiments/analysis_pr4.py     # repeated-destination replay, run-time cost, Cedar decision time
 python experiments/final_summary.py    # final tables, claim check and figure
-python reports/build_report.py reports/Progress_Report_4.md   # Word file on the course template styles
 ```
 
 ## Layout
@@ -184,11 +183,9 @@ python reports/build_report.py reports/Progress_Report_4.md   # Word file on the
 | `results/final/` | Final tables, claim check and figure for the report |
 | `results/pilot/`, `results/pr2/`, `results/policies/`, `results/traces/`, `results/enforcement/` | Reference-call pilot and Progress Report II verification outputs |
 | `pilot/` | Pilot analysis on reference tool calls (Progress Report I) |
-| `reports/` | Progress reports (Markdown and Word) and the Word builder |
-| `claude/` | Project state and AI prompt log (generative AI disclosure) |
 
 ## Generative AI disclosure
 
 Code in this repository was written with the assistance of Claude (Anthropic) at the author's direction;
 the author specified the work, ran every live experiment and reviewed the code and results. Prompts are
-kept in `claude/AI_Prompt_Log.md`.
+retained by the author and available on request.
