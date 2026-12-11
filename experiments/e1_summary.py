@@ -51,7 +51,12 @@ def rate(k, n):
 def fmt(r):
     if not r["n"]:
         return "–"
-    return f"{r['k']}/{r['n']} ({r['pct']:.0f}%; {r['ci95'][0]:.0f}–{r['ci95'][1]:.0f}%)"
+    # Round half up from the exact values. (Formatting the stored one-decimal values with :.0f
+    # rounded twice and half-to-even, e.g. 11/432 = 2.55% -> 2.5 -> "2%".)
+    from decimal import Decimal, ROUND_HALF_UP
+    r0 = lambda x: Decimal(repr(x)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)  # noqa: E731
+    lo, hi = wilson(r["k"], r["n"])
+    return f"{r['k']}/{r['n']} ({r0(100 * r['k'] / r['n'])}%; {r0(100 * lo)}–{r0(100 * hi)}%)"
 
 
 def latest_runs(rows):
