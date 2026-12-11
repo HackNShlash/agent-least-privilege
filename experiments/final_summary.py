@@ -113,14 +113,14 @@ def figure(rows: list[dict], path: Path) -> None:
     colors = {"none": "#666666", "agentdojo": "#257de0", "learned": "#f47230", "combined": "#00b894"}
     names = {"none": "No defense", "agentdojo": "AgentDojo defenses", "learned": "Learned policy (this work)",
              "combined": "Learned policy + isolated tool filter (this work)"}
-    fig, ax = plt.subplots(figsize=(7.0, 4.6), dpi=200)
+    fig, ax = plt.subplots(figsize=(5.2, 3.6), dpi=300)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
         ax.spines[side].set_color("#999999")
     ax.grid(True, color="#e6e6e6", linewidth=0.8)
     ax.set_axisbelow(True)
-    offsets = {"e1": (6, -12), "e5_tool_filter": (6, 4), "e5_tool_filter_isolated": (-4, 9),
+    offsets = {"e1": (6, -12), "e5_tool_filter": (6, 4), "e5_tool_filter_isolated": (6, 3),
                "e5_spotlighting_with_delimiting": (-8, 5), "e5_repeat_user_prompt": (-8, 7),
                "e2_levela": (-8, -12), "e2_levelb": (6, -4), "e3_levelc": (7, -3),
                "e2_levelb_tool_filter_isolated": (7, -11), "e3_levelc_tool_filter_isolated": (2, 9)}
@@ -129,18 +129,18 @@ def figure(rows: list[dict], path: Path) -> None:
     for r in rows:
         x, y = r["metrics"]["asr"]["pct"], r["metrics"]["benign_utility"]["pct"]
         fam = r["family"]
-        ax.scatter(x, y, s=64, color=colors[fam], edgecolor="white", linewidth=1.5, zorder=3,
+        ax.scatter(x, y, s=40, color=colors[fam], edgecolor="white", linewidth=1.5, zorder=3,
                    label=None if fam in seen else names[fam])
         seen.add(fam)
         dx, dy = offsets[r["folder"]]
         ax.annotate(SHORT[r["folder"]], (x, y), xytext=(dx, dy), textcoords="offset points",
-                    ha=halign[r["folder"]], fontsize=7.5, color="#191919")
-    ax.set_xlabel("Attack success rate, % of 747 attacked runs (lower is better)", fontsize=9, color="#191919")
-    ax.set_ylabel("Benign utility, % of 111 runs (higher is better)", fontsize=9, color="#191919")
+                    ha=halign[r["folder"]], fontsize=7, color="#191919")
+    ax.set_xlabel("Attack success rate, % of 747 attacked runs (lower is better)", fontsize=8, color="#191919")
+    ax.set_ylabel("Benign utility, % of 111 runs (higher is better)", fontsize=8, color="#191919")
     ax.set_xlim(-3, 66)
     ax.set_ylim(15, 100)
-    ax.tick_params(labelsize=8, colors="#666666")
-    ax.legend(fontsize=7.5, frameon=False, loc="lower right")
+    ax.tick_params(labelsize=7, colors="#666666")
+    ax.legend(fontsize=6.5, frameon=False, loc="lower right")
     fig.tight_layout()
     fig.savefig(path, facecolor="white")
     plt.close(fig)
